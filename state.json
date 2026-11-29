@@ -1582,12 +1582,11 @@
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gm263-70017b": {
-      "changed_at": "2026-08-26T03:16:32+00:00",
+      "changed_at": "2026-11-29T22:07:05+00:00",
       "last_seen": "2026-11-27T23:22:08+00:00",
       "name": "American Sea Island Cotton Tank Top",
       "sizes": [
-        "1",
-        "2"
+        "1"
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gm263-70017c": {
@@ -1702,11 +1701,10 @@
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gm263-70371": {
-      "changed_at": "2026-08-26T03:16:32+00:00",
+      "changed_at": "2026-11-29T22:07:05+00:00",
       "last_seen": "2026-11-27T23:22:08+00:00",
       "name": "Brushed Mockrody High Neck L/S Tee",
       "sizes": [
-        "1",
         "2"
       ]
     },
@@ -2420,11 +2418,10 @@
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gu263-30520b": {
-      "changed_at": "2026-11-01T19:31:31+00:00",
+      "changed_at": "2026-11-29T22:07:05+00:00",
       "last_seen": "2026-11-24T23:50:22+00:00",
       "name": "Wool Smooth Flannel Track Blouson",
       "sizes": [
-        "1",
         "2"
       ]
     },
@@ -3271,17 +3268,15 @@
   },
   "kent": {
     "https://www.wearkent.com/products/mens-organic-cotton-classic-boxer#Charcoal-Black": {
-      "changed_at": "2026-11-24T23:50:24+00:00",
+      "changed_at": "2026-11-29T22:07:07+00:00",
       "last_seen": "2026-11-24T23:50:24+00:00",
       "name": "Men's Organic Supima Cotton “Breather” Boxer (Charcoal Black)",
       "sizes": [
         "XS",
         "S",
-        "M",
         "L",
         "XL",
-        "2XL",
-        "3XL"
+        "2XL"
       ]
     }
   },
