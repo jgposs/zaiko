@@ -679,12 +679,6 @@
         "2-INT"
       ]
     },
-    "https://eng.graphpaper-tokyo.com/products/gm262-40003b": {
-      "changed_at": "2026-09-30T19:56:02+00:00",
-      "last_seen": "2026-10-01T20:18:35+00:00",
-      "name": "Solotex Twill Chef Pants",
-      "sizes": []
-    },
     "https://eng.graphpaper-tokyo.com/products/gm262-40006b": {
       "changed_at": "2026-08-26T03:16:32+00:00",
       "last_seen": "2026-11-27T23:22:08+00:00",
@@ -957,11 +951,10 @@
       "sizes": []
     },
     "https://eng.graphpaper-tokyo.com/products/gm263-30290": {
-      "changed_at": "2026-10-03T18:39:00+00:00",
+      "changed_at": "2026-12-01T05:41:55+00:00",
       "last_seen": "2026-11-24T23:50:22+00:00",
       "name": "Garment Dyed Down Jacket",
       "sizes": [
-        "1",
         "2"
       ]
     },
@@ -1632,14 +1625,6 @@
         "O/S"
       ]
     },
-    "https://eng.graphpaper-tokyo.com/products/gm263-70255": {
-      "changed_at": "2026-09-22T18:46:04+00:00",
-      "last_seen": "2026-10-01T20:18:35+00:00",
-      "name": "Pique Velour Jersey L/S Polo",
-      "sizes": [
-        "2"
-      ]
-    },
     "https://eng.graphpaper-tokyo.com/products/gm263-70260": {
       "changed_at": "2026-11-05T21:26:17+00:00",
       "last_seen": "2026-11-06T20:49:33+00:00",
@@ -1946,6 +1931,12 @@
         "2"
       ]
     },
+    "https://eng.graphpaper-tokyo.com/products/gm271-40041b": {
+      "changed_at": "2026-12-01T05:41:55+00:00",
+      "last_seen": "2026-12-01T05:41:55+00:00",
+      "name": "Compact Ponte Wide Chef Pants",
+      "sizes": []
+    },
     "https://eng.graphpaper-tokyo.com/products/gu233-80193b": {
       "changed_at": "2026-10-12T22:28:23+00:00",
       "last_seen": "2026-11-27T23:22:08+00:00",
@@ -2083,14 +2074,6 @@
         "O/S"
       ]
     },
-    "https://eng.graphpaper-tokyo.com/products/gu253-70140b": {
-      "changed_at": "2026-08-26T03:16:32+00:00",
-      "last_seen": "2026-10-01T20:18:35+00:00",
-      "name": "Wool Cordura® L/S Tee",
-      "sizes": [
-        "2"
-      ]
-    },
     "https://eng.graphpaper-tokyo.com/products/gu253-70230b": {
       "changed_at": "2026-11-26T23:43:36+00:00",
       "last_seen": "2026-11-20T22:12:58+00:00",
@@ -2129,14 +2112,6 @@
       "name": "LOOPWHEELER for Graphpaper Classic Crew Neck Sweat",
       "sizes": [
         "O/S"
-      ]
-    },
-    "https://eng.graphpaper-tokyo.com/products/gu253-80260b": {
-      "changed_at": "2026-09-28T21:11:52+00:00",
-      "last_seen": "2026-10-01T20:18:35+00:00",
-      "name": "High Density Crew Neck Knit",
-      "sizes": [
-        "2"
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gu253-80262b": {
@@ -2702,12 +2677,11 @@
       "sizes": []
     },
     "https://eng.graphpaper-tokyo.com/products/gu263-70752b": {
-      "changed_at": "2026-10-17T17:50:34+00:00",
+      "changed_at": "2026-12-01T05:41:55+00:00",
       "last_seen": "2026-11-28T22:06:01+00:00",
       "name": "LOOPWHEELER for Graphpaper Sweat Parka",
       "sizes": [
-        "1",
-        "2"
+        "1"
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gu263-70752c": {
@@ -3268,12 +3242,10 @@
   },
   "kent": {
     "https://www.wearkent.com/products/mens-organic-cotton-classic-boxer#Charcoal-Black": {
-      "changed_at": "2026-11-29T22:07:07+00:00",
+      "changed_at": "2026-12-01T05:41:57+00:00",
       "last_seen": "2026-11-24T23:50:24+00:00",
       "name": "Men's Organic Supima Cotton “Breather” Boxer (Charcoal Black)",
       "sizes": [
-        "XS",
-        "S",
         "L",
         "XL",
         "2XL"
