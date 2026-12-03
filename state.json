@@ -1006,12 +1006,6 @@
       "name": "Melange Pique Zip-up Stand Collar Jacket",
       "sizes": []
     },
-    "https://eng.graphpaper-tokyo.com/products/gm263-30470": {
-      "changed_at": "2026-10-02T19:52:34+00:00",
-      "last_seen": "2026-10-03T18:39:00+00:00",
-      "name": "Wool Hopsack Track Jacket",
-      "sizes": []
-    },
     "https://eng.graphpaper-tokyo.com/products/gm263-40040b": {
       "changed_at": "2026-10-11T19:28:08+00:00",
       "last_seen": "2026-10-16T18:44:55+00:00",
@@ -1063,11 +1057,10 @@
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gm263-40113b": {
-      "changed_at": "2026-09-05T17:15:47+00:00",
+      "changed_at": "2026-12-03T17:10:39+00:00",
       "last_seen": "2026-12-02T13:02:27+00:00",
       "name": "Soft Knit Corduroy Wide Chef Pants",
       "sizes": [
-        "1",
         "2"
       ]
     },
@@ -1799,7 +1792,7 @@
     },
     "https://eng.graphpaper-tokyo.com/products/gm264-50010b": {
       "changed_at": "2026-11-07T19:21:17+00:00",
-      "last_seen": "2026-11-25T23:33:40+00:00",
+      "last_seen": "2026-12-03T17:10:39+00:00",
       "name": "Oxford L/S B.D Box Shirt",
       "sizes": [
         "1",
@@ -1809,7 +1802,7 @@
     },
     "https://eng.graphpaper-tokyo.com/products/gm264-50011b": {
       "changed_at": "2026-11-26T23:43:36+00:00",
-      "last_seen": "2026-11-25T23:33:40+00:00",
+      "last_seen": "2026-12-03T17:10:39+00:00",
       "name": "Oxford L/S Oversized B.D Shirt",
       "sizes": [
         "O/S"
@@ -1817,7 +1810,7 @@
     },
     "https://eng.graphpaper-tokyo.com/products/gm264-50012b": {
       "changed_at": "2026-11-07T19:21:17+00:00",
-      "last_seen": "2026-11-25T23:33:40+00:00",
+      "last_seen": "2026-12-03T17:10:39+00:00",
       "name": "Oxford L/S Oversized Band Collar Shirt",
       "sizes": [
         "O/S"
@@ -3134,7 +3127,7 @@
     },
     "https://eng.graphpaper-tokyo.com/products/gu264-90028b": {
       "changed_at": "2026-11-07T19:21:17+00:00",
-      "last_seen": "2026-11-25T23:33:40+00:00",
+      "last_seen": "2026-12-03T17:10:39+00:00",
       "name": "Graphpaper 3-Pack Socks",
       "sizes": [
         "22-25",
@@ -3143,7 +3136,7 @@
     },
     "https://eng.graphpaper-tokyo.com/products/gu264-90033b": {
       "changed_at": "2026-11-07T19:21:17+00:00",
-      "last_seen": "2026-11-25T23:33:40+00:00",
+      "last_seen": "2026-12-03T17:10:39+00:00",
       "name": "Holeless Leather Classic Belt",
       "sizes": [
         "1",
@@ -3152,7 +3145,7 @@
     },
     "https://eng.graphpaper-tokyo.com/products/gu264-90034b": {
       "changed_at": "2026-11-07T19:21:17+00:00",
-      "last_seen": "2026-11-25T23:33:40+00:00",
+      "last_seen": "2026-12-03T17:10:39+00:00",
       "name": "Holeless Classic Narrow Belt",
       "sizes": [
         "1",
@@ -3161,7 +3154,7 @@
     },
     "https://eng.graphpaper-tokyo.com/products/gu264-90035b": {
       "changed_at": "2026-11-07T19:21:17+00:00",
-      "last_seen": "2026-11-25T23:33:40+00:00",
+      "last_seen": "2026-12-03T17:10:39+00:00",
       "name": "Nylon Riggers Belt",
       "sizes": [
         "O/S"
@@ -3421,12 +3414,10 @@
       "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-khadi-cotton-short-sleeve-open-collar-shirt-black": {
-      "changed_at": "2026-12-02T13:02:29+00:00",
+      "changed_at": "2026-12-03T17:10:42+00:00",
       "last_seen": "2026-12-02T13:02:29+00:00",
       "name": "Khadi Cotton Short Sleeve Open Collar Shirt Black",
-      "sizes": [
-        "3"
-      ]
+      "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-lamb-leather-canadian-coat-black": {
       "changed_at": "2026-08-29T04:04:20+00:00",
