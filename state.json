@@ -1001,12 +1001,11 @@
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gm263-30430": {
-      "changed_at": "2026-09-26T18:30:07+00:00",
+      "changed_at": "2026-12-06T22:19:58+00:00",
       "last_seen": "2026-12-02T13:02:27+00:00",
       "name": "Fine Wool Saxony Field Parka",
       "sizes": [
-        "1",
-        "2"
+        "1"
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gm263-30441": {
@@ -2516,12 +2515,11 @@
       "sizes": []
     },
     "https://eng.graphpaper-tokyo.com/products/gu263-40213b": {
-      "changed_at": "2026-10-10T19:14:26+00:00",
+      "changed_at": "2026-12-06T22:19:58+00:00",
       "last_seen": "2026-12-02T13:02:27+00:00",
       "name": "Suvin Corduroy Wide Straight Trousers",
       "sizes": [
         "0",
-        "1",
         "2"
       ]
     },
@@ -3047,14 +3045,13 @@
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gu263-90511": {
-      "changed_at": "2026-09-24T19:01:50+00:00",
+      "changed_at": "2026-12-06T22:19:58+00:00",
       "last_seen": "2026-12-02T13:02:27+00:00",
       "name": "REPRODUCTION OF FOUND for GP RUSSIAN MILITARY BOOTS",
       "sizes": [
         "36",
         "37",
         "38",
-        "41",
         "42",
         "43",
         "44"
@@ -3264,12 +3261,11 @@
   },
   "kent": {
     "https://www.wearkent.com/products/mens-organic-cotton-classic-boxer#Charcoal-Black": {
-      "changed_at": "2026-12-04T22:26:16+00:00",
+      "changed_at": "2026-12-06T22:20:00+00:00",
       "last_seen": "2026-12-02T13:02:28+00:00",
       "name": "Men's Organic Supima Cotton “Breather” Boxer (Charcoal Black)",
       "sizes": [
-        "XL",
-        "2XL"
+        "XL"
       ]
     }
   },
@@ -3329,12 +3325,10 @@
       "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-cashmere-zip-jacket-black": {
-      "changed_at": "2026-12-05T22:15:15+00:00",
+      "changed_at": "2026-12-06T22:20:00+00:00",
       "last_seen": "2026-12-05T22:15:15+00:00",
       "name": "Cashmere Zip Jacket Black",
-      "sizes": [
-        "3"
-      ]
+      "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-comoli-shirt-black-aw26": {
       "changed_at": "2026-08-29T04:04:20+00:00",
@@ -3369,12 +3363,10 @@
       ]
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-cotton-double-face-half-zip-black": {
-      "changed_at": "2026-12-05T22:15:15+00:00",
+      "changed_at": "2026-12-06T22:20:00+00:00",
       "last_seen": "2026-12-05T22:15:15+00:00",
       "name": "Cotton Double-Face Half-Zip Black",
-      "sizes": [
-        "3"
-      ]
+      "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-cotton-duck-painter-pants-brown": {
       "changed_at": "2026-08-29T04:04:20+00:00",
