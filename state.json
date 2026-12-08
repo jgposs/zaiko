@@ -53,30 +53,6 @@
       "name": "COTTON JERSEY 6P PANTS COLOR： BLACK",
       "sizes": []
     },
-    "https://www.comoli.jp/mailorder/cotton_jersey_g8_jacket_c": {
-      "changed_at": "2026-10-13T20:36:14+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "COTTON JERSEY G8 JACKET COLOR： WHITE / BLACK",
-      "sizes": []
-    },
-    "https://www.comoli.jp/mailorder/cotton_jersey_knee_tuck_pants_c": {
-      "changed_at": "2026-10-13T20:36:14+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "COTTON JERSEY KNEE TUCK PANTS COLOR： WHITE / BLACK",
-      "sizes": []
-    },
-    "https://www.comoli.jp/mailorder/cotton_jersey_sleeveless_t-shirt_d": {
-      "changed_at": "2026-10-13T20:36:14+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "COTTON JERSEY SLEEVELESS T-SHIRT COLOR： BLACK / WHITE",
-      "sizes": []
-    },
-    "https://www.comoli.jp/mailorder/cotton_jersey_ss_t-shirt_b": {
-      "changed_at": "2026-08-26T03:16:22+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "COTTON JERSEY S/S T-SHIRT COLOR： BLACK / WHITE",
-      "sizes": []
-    },
     "https://www.comoli.jp/mailorder/cotton_ls_t-shirt_c": {
       "changed_at": "2026-08-26T03:16:30+00:00",
       "last_seen": "2026-12-05T22:15:03+00:00",
@@ -124,32 +100,12 @@
         "1"
       ]
     },
-    "https://www.comoli.jp/mailorder/khadi_cotton_jacket_d": {
-      "changed_at": "2026-10-13T20:36:14+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "KHADI COTTON JACKET COLOR： WHITE",
-      "sizes": []
-    },
-    "https://www.comoli.jp/mailorder/lamb_leather_canadian_coat_c": {
-      "changed_at": "2026-10-13T20:36:14+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "LAMB LEATHER CANADIAN COAT COLOR： BLACK",
-      "sizes": []
-    },
     "https://www.comoli.jp/mailorder/leather_5p_pants_c": {
       "changed_at": "2026-08-26T03:16:25+00:00",
       "last_seen": "2026-12-05T22:15:03+00:00",
       "name": "LEATHER 5P PANTS COLOR： BLACK",
       "sizes": [
         "2"
-      ]
-    },
-    "https://www.comoli.jp/mailorder/moleskin_5p_pants_c": {
-      "changed_at": "2026-10-13T20:36:14+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "MOLESKIN 5P PANTS COLOR： BLACK",
-      "sizes": [
-        "4"
       ]
     },
     "https://www.comoli.jp/mailorder/nine_inch_nails_comoli_ghosts_v_together_hoodie": {
@@ -160,22 +116,10 @@
         "3"
       ]
     },
-    "https://www.comoli.jp/mailorder/ox_bd_shirt": {
-      "changed_at": "2026-09-22T18:45:45+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "OX B.D SHIRT COLOR： WHITE / STRIPE",
-      "sizes": []
-    },
     "https://www.comoli.jp/mailorder/reversible_half_zip_pullover_e": {
       "changed_at": "2026-11-26T23:43:26+00:00",
       "last_seen": "2026-11-20T22:12:48+00:00",
       "name": "REVERSIBLE HALF ZIP PULLOVER COLOR： BLACK",
-      "sizes": []
-    },
-    "https://www.comoli.jp/mailorder/reversible_jacket_e": {
-      "changed_at": "2026-10-07T20:33:23+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "REVERSIBLE JACKET COLOR： BLACK",
       "sizes": []
     },
     "https://www.comoli.jp/mailorder/reversible_pants_e": {
@@ -232,24 +176,6 @@
         "1",
         "3"
       ]
-    },
-    "https://www.comoli.jp/mailorder/wool_mesh_shorts_b": {
-      "changed_at": "2026-08-26T03:16:21+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "WOOL MESH SHORTS COLOR： CHARCOAL",
-      "sizes": []
-    },
-    "https://www.comoli.jp/mailorder/wool_mesh_sleeveless_t-shirt_b": {
-      "changed_at": "2026-10-13T20:36:14+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "WOOL MESH SLEEVELESS T-SHIRT COLOR： CHARCOAL",
-      "sizes": []
-    },
-    "https://www.comoli.jp/mailorder/wool_mesh_ss_t-shirt_b": {
-      "changed_at": "2026-10-13T20:36:14+00:00",
-      "last_seen": "2026-10-08T20:39:22+00:00",
-      "name": "WOOL MESH S/S T-SHIRT COLOR： CHARCOAL",
-      "sizes": []
     }
   },
   "graphpaper": {
@@ -526,25 +452,6 @@
         "2"
       ]
     },
-    "https://eng.graphpaper-tokyo.com/products/gm253-20275b": {
-      "changed_at": "2026-09-19T17:56:24+00:00",
-      "last_seen": "2026-10-08T20:39:39+00:00",
-      "name": "Supima Moleskin Jacket",
-      "sizes": [
-        "1",
-        "2"
-      ]
-    },
-    "https://eng.graphpaper-tokyo.com/products/gm253-20276b": {
-      "changed_at": "2026-08-26T03:16:32+00:00",
-      "last_seen": "2026-10-08T20:39:39+00:00",
-      "name": "Supima Moleskin Double Jacket",
-      "sizes": [
-        "1",
-        "2",
-        "3"
-      ]
-    },
     "https://eng.graphpaper-tokyo.com/products/gm253-20902y": {
       "changed_at": "2026-08-26T03:16:32+00:00",
       "last_seen": "2026-12-05T22:15:12+00:00",
@@ -559,16 +466,6 @@
       "name": "Semi-Dull Oxford Trousers",
       "sizes": [
         "2"
-      ]
-    },
-    "https://eng.graphpaper-tokyo.com/products/gm253-40277b": {
-      "changed_at": "2026-08-26T03:16:32+00:00",
-      "last_seen": "2026-10-08T20:39:39+00:00",
-      "name": "Supima Moleskin Tapered Trousers",
-      "sizes": [
-        "1",
-        "2",
-        "3"
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gm253-40903y": {
@@ -909,12 +806,6 @@
         "1",
         "2"
       ]
-    },
-    "https://eng.graphpaper-tokyo.com/products/gm263-20450": {
-      "changed_at": "2026-10-04T18:36:18+00:00",
-      "last_seen": "2026-10-08T20:39:39+00:00",
-      "name": "Cotton Double Serge Jacket",
-      "sizes": []
     },
     "https://eng.graphpaper-tokyo.com/products/gm263-20531b": {
       "changed_at": "2026-12-04T22:26:15+00:00",
@@ -1558,12 +1449,6 @@
         "1"
       ]
     },
-    "https://eng.graphpaper-tokyo.com/products/gm263-50620": {
-      "changed_at": "2026-10-06T20:10:04+00:00",
-      "last_seen": "2026-10-08T20:39:39+00:00",
-      "name": "Easy Care Poplin L/S Oversized B.D Shirt",
-      "sizes": []
-    },
     "https://eng.graphpaper-tokyo.com/products/gm263-70016c": {
       "changed_at": "2026-08-26T03:16:32+00:00",
       "last_seen": "2026-12-05T22:15:12+00:00",
@@ -1855,11 +1740,10 @@
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gm264-50021stb": {
-      "changed_at": "2026-12-02T13:02:27+00:00",
+      "changed_at": "2026-12-08T04:14:48+00:00",
       "last_seen": "2026-12-05T22:15:12+00:00",
       "name": "Broad Stripe Regular Collar Shirt",
       "sizes": [
-        "1",
         "2",
         "3",
         "2-INT"
@@ -3381,12 +3265,10 @@
       "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-cotton-flannel-b-d-u-jacket-black": {
-      "changed_at": "2026-12-05T22:15:15+00:00",
+      "changed_at": "2026-12-08T04:14:50+00:00",
       "last_seen": "2026-12-05T22:15:15+00:00",
       "name": "Cotton Flannel B.D.U Jacket Black",
-      "sizes": [
-        "3"
-      ]
+      "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-cotton-flannel-jacket-black": {
       "changed_at": "2026-12-05T22:15:15+00:00",
