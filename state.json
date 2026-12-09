@@ -141,12 +141,11 @@
       ]
     },
     "https://www.comoli.jp/mailorder/thin_cotton_ls_t-shirt_e": {
-      "changed_at": "2026-08-26T03:16:19+00:00",
+      "changed_at": "2026-12-09T01:14:47+00:00",
       "last_seen": "2026-12-05T22:15:03+00:00",
       "name": "THIN COTTON L/S T-SHIRT COLOR： WHITE",
       "sizes": [
-        "2",
-        "3"
+        "2"
       ]
     },
     "https://www.comoli.jp/mailorder/velour_track_pants_e": {
@@ -1833,7 +1832,7 @@
     },
     "https://eng.graphpaper-tokyo.com/products/gm271-40041b": {
       "changed_at": "2026-12-05T22:15:12+00:00",
-      "last_seen": "2026-12-01T05:41:55+00:00",
+      "last_seen": "2026-12-09T01:14:58+00:00",
       "name": "Compact Ponte Wide Chef Pants",
       "sizes": [
         "1",
@@ -1848,6 +1847,12 @@
         "1",
         "2"
       ]
+    },
+    "https://eng.graphpaper-tokyo.com/products/gm271-50032b": {
+      "changed_at": "2026-12-09T01:14:58+00:00",
+      "last_seen": "2026-12-09T01:14:58+00:00",
+      "name": "High Count Regular Collar Round Cut Shirt",
+      "sizes": []
     },
     "https://eng.graphpaper-tokyo.com/products/gu233-80193b": {
       "changed_at": "2026-10-12T22:28:23+00:00",
@@ -2991,12 +2996,10 @@
       ]
     },
     "https://eng.graphpaper-tokyo.com/products/gu263-90574c": {
-      "changed_at": "2026-10-17T17:50:34+00:00",
+      "changed_at": "2026-12-09T01:14:58+00:00",
       "last_seen": "2026-12-05T22:15:12+00:00",
       "name": "Nylon Riggers Belt",
-      "sizes": [
-        "2"
-      ]
+      "sizes": []
     },
     "https://eng.graphpaper-tokyo.com/products/gu263-90601": {
       "changed_at": "2026-09-12T17:44:22+00:00",
@@ -3082,6 +3085,18 @@
       "sizes": [
         "O/S"
       ]
+    },
+    "https://eng.graphpaper-tokyo.com/products/gu271-50030b": {
+      "changed_at": "2026-12-09T01:14:58+00:00",
+      "last_seen": "2026-12-09T01:14:58+00:00",
+      "name": "High Count Regular Collar Round Cut Oversized Shirt",
+      "sizes": []
+    },
+    "https://eng.graphpaper-tokyo.com/products/gu271-90312b": {
+      "changed_at": "2026-12-09T01:14:58+00:00",
+      "last_seen": "2026-12-09T01:14:58+00:00",
+      "name": "Graphpaper Rib Socks",
+      "sizes": []
     },
     "https://eng.graphpaper-tokyo.com/products/nexm253-30002": {
       "changed_at": "2026-09-03T18:32:54+00:00",
@@ -3208,6 +3223,14 @@
       "name": "Cashmere-Washi COMOLI Knit Ivory",
       "sizes": []
     },
+    "https://www.shopneighbour.com/en-us/products/comoli-mens-cashmere-washi-zip-knit-jacket-black": {
+      "changed_at": "2026-12-09T01:15:00+00:00",
+      "last_seen": "2026-12-09T01:15:00+00:00",
+      "name": "Cashmere Washi Zip Knit Jacket Black",
+      "sizes": [
+        "3"
+      ]
+    },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-cashmere-zip-jacket-black": {
       "changed_at": "2026-12-06T22:20:00+00:00",
       "last_seen": "2026-12-05T22:15:15+00:00",
@@ -3243,6 +3266,15 @@
       "last_seen": "2026-12-05T22:15:15+00:00",
       "name": "Cotton Cashmere Waffle Long Sleeve Crew Black",
       "sizes": [
+        "3"
+      ]
+    },
+    "https://www.shopneighbour.com/en-us/products/comoli-mens-cotton-cashmere-waffle-long-sleeve-crew-brown": {
+      "changed_at": "2026-12-09T01:15:00+00:00",
+      "last_seen": "2026-12-09T01:15:00+00:00",
+      "name": "Cotton Cashmere Waffle Long Sleeve Crew Brown",
+      "sizes": [
+        "2",
         "3"
       ]
     },
@@ -3340,6 +3372,14 @@
       "name": "Fleece Zip Jacket Fade Black",
       "sizes": []
     },
+    "https://www.shopneighbour.com/en-us/products/comoli-mens-foam-neck-warmer-black": {
+      "changed_at": "2026-12-09T01:15:00+00:00",
+      "last_seen": "2026-12-09T01:15:00+00:00",
+      "name": "FOAM Neck Warmer Black",
+      "sizes": [
+        "ONE-SIZE"
+      ]
+    },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-footworks-exclusive-tyrolean-shoes-beige": {
       "changed_at": "2026-08-29T04:04:20+00:00",
       "last_seen": "2026-12-02T13:02:29+00:00",
@@ -3363,12 +3403,10 @@
       ]
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-garment-dyed-cashmere-turtleneck-knit-black": {
-      "changed_at": "2026-12-05T22:15:15+00:00",
+      "changed_at": "2026-12-09T01:15:00+00:00",
       "last_seen": "2026-12-05T22:15:15+00:00",
       "name": "Garment-Dyed Cashmere Turtleneck Knit Black",
-      "sizes": [
-        "3"
-      ]
+      "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-garment-dyed-m65-jacket-brown": {
       "changed_at": "2026-11-05T21:26:20+00:00",
