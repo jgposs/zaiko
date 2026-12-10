@@ -8,6 +8,9 @@ from zaiko.notify import chunk_alerts
 from zaiko.sites import ADAPTERS, resolve
 from zaiko.sites.base import normalize_size
 from zaiko.sites.comoli import Comoli
+from zaiko.sites.coverchord import Coverchord
+from zaiko.sites.incu import Incu
+from zaiko.sites.mohawk import Mohawk
 from zaiko.sites.neighbour import Neighbour
 from zaiko.sites.shopify import ShopifyCollectionAdapter
 
@@ -125,6 +128,12 @@ check("underscore folds to hyphen", normalize_size("2_INT"), "2-INT")
 check("case and padding folded", normalize_size("  2 int "), "2-INT")
 check("already-normal size unchanged", normalize_size("2"), "2")
 check("one-size left alone", normalize_size("O/S"), "O/S")
+# Hand-typed Japanese sizes. A full-width ４ that stays ４ matches no target
+# and reads as "in stock, nothing in your size" from a healthy run.
+check("full-width digit folds to ASCII", normalize_size("４"), "4")
+check("full-width letters fold too", normalize_size("ＯＮＥ　ＳＩＺＥ"), "ONE-SIZE")
+check("full-width size matches a target",
+      normalize_size("４") in Neighbour().normalized_targets, True)
 
 # ── 11. Shopify base: variant reading ───────────────────────────────────
 # These used to run against the Graphpaper adapter. With Graphpaper gone the
@@ -301,6 +310,106 @@ check("shopify reads unchanged through the same path",
                                    "available": True}]}).sizes,
       ["2_INT"])
 
+# ── 11d. Per-colour reading (COVERCHORD, Mohawk) ────────────────────────
+cc = Coverchord()
+mh = Mohawk()
+
+# Shape from COVERCHORD's live feed: Japanese option names, colour first.
+parka = {
+    "handle": "vcl-c4508", "title": "COTTON CASHMERE WAFFLE ZIP PARKA",
+    "options": [{"name": "カラー", "position": 1, "values": ["BROWN", "BLACK"]},
+                {"name": "サイズ", "position": 2, "values": ["2", "3", "4"]}],
+    "variants": [
+        {"id": 303, "option1": "BLACK", "option2": "4", "available": True},
+        {"id": 101, "option1": "BROWN", "option2": "2", "available": False},
+        {"id": 102, "option1": "BROWN", "option2": "4", "available": False},
+        {"id": 301, "option1": "BLACK", "option2": "2", "available": True},
+    ],
+}
+by = {st.name: st for st in cc._stocks_for(parka)}
+check("one Stock per colour", sorted(by),
+      ["COTTON CASHMERE WAFFLE ZIP PARKA (BLACK)",
+       "COTTON CASHMERE WAFFLE ZIP PARKA (BROWN)"])
+check("black reads its own sizes",
+      by["COTTON CASHMERE WAFFLE ZIP PARKA (BLACK)"].sizes, ["4", "2"])
+# The case the split exists for: brown sold out must be its own fact, not
+# hidden under black's 4.
+check("brown sold out is empty, not black's sizes",
+      by["COTTON CASHMERE WAFFLE ZIP PARKA (BROWN)"].sizes, [])
+# The URL is the state key: lowest variant id of the colour, whatever order
+# the feed lists them in, and under the /en storefront.
+check("colour URL uses the lowest variant id",
+      by["COTTON CASHMERE WAFFLE ZIP PARKA (BLACK)"].url,
+      "https://coverchord.com/en/products/vcl-c4508?variant=301")
+check("colour URL is stable when the feed reorders",
+      sorted(st.url for st in cc._stocks_for(dict(parka, variants=parka["variants"][::-1]))),
+      sorted(st.url for st in cc._stocks_for(parka)))
+check("each colour has a distinct URL", len({st.url for st in by.values()}), 2)
+
+check("an available variant with no colour makes the product unknown",
+      [st.sizes for st in cc._stocks_for(dict(parka, variants=[
+          {"id": 1, "option1": None, "option2": "4", "available": True}]))],
+      [None])
+check("a null size within one colour makes that colour unknown",
+      {st.name: st.sizes for st in cc._stocks_for(dict(parka, variants=[
+          {"id": 1, "option1": "BLACK", "option2": None, "available": True},
+          {"id": 2, "option1": "BROWN", "option2": "4", "available": True}]))},
+      {"COTTON CASHMERE WAFFLE ZIP PARKA (BLACK)": None,
+       "COTTON CASHMERE WAFFLE ZIP PARKA (BROWN)": ["4"]})
+check("no size option under a colour reports unknown",
+      [st.sizes for st in cc._stocks_for(dict(parka,
+          options=[{"name": "カラー", "position": 1}]))],
+      [None, None])
+check("no colour option falls back to one plain Stock",
+      [(st.url, st.sizes) for st in cc._stocks_for({
+          "handle": "cap", "title": "CAP",
+          "options": [{"name": "サイズ", "position": 1}],
+          "variants": [{"id": 9, "option1": "ONE SIZE", "available": True}]})],
+      [("https://coverchord.com/en/products/cap", ["ONE SIZE"])])
+check("a half-width ｻｲｽﾞ option is still the size",
+      [st.sizes for st in cc._stocks_for({
+          "handle": "cap", "title": "CAP",
+          "options": [{"name": "ｻｲｽﾞ", "position": 1}],
+          "variants": [{"id": 9, "option1": "4", "available": True}]})],
+      [["4"]])
+
+# Mohawk: English names, one colour per product today, no market prefix.
+mh_pant = {"handle": "comoli-denim-belted-pant", "title": "Comoli Denim Belted Pant",
+           "options": [{"name": "Color", "position": 1}, {"name": "Size", "position": 2}],
+           "variants": [{"id": 7, "option1": "Black", "option2": "3", "available": False},
+                        {"id": 8, "option1": "Black", "option2": "4", "available": True}]}
+check("mohawk reads Color/Size per colour",
+      [(st.name, st.url, st.sizes) for st in mh._stocks_for(mh_pant)],
+      [("Comoli Denim Belted Pant (Black)",
+        "https://www.mohawkgeneralstore.com/products/comoli-denim-belted-pant?variant=7",
+        ["4"])])
+check("a title that already names the colour isn't repeated",
+      [st.name for st in mh._stocks_for(dict(mh_pant, title="Denim Belted Pant in Black"))],
+      ["Denim Belted Pant in Black"])
+check("mohawk passes the IT scale through untouched",
+      [st.sizes for st in mh._stocks_for(dict(mh_pant, variants=[
+          {"id": 1, "option1": "Black", "option2": "IT48", "available": True}]))],
+      [["IT48"]])
+
+# Incu: British spelling of the colour option, no market prefix.
+ic = Incu()
+ic_tee = {"handle": "cotton-waffle-long-sleeve-t-shirt-d01-05041w-wht",
+          "title": "Cotton Waffle Long Sleeve T-Shirt",
+          "options": [{"name": "Colour", "position": 1}, {"name": "Size", "position": 2}],
+          "variants": [{"id": 50, "option1": "WHITE", "option2": "4", "available": True},
+                       {"id": 51, "option1": "WHITE", "option2": "5", "available": True},
+                       {"id": 49, "option1": "WHITE", "option2": "3", "available": False}]}
+check("incu reads Colour/Size per colour",
+      [(st.url, st.sizes) for st in ic._stocks_for(ic_tee)],
+      [("https://www.incu.com/products/"
+        "cotton-waffle-long-sleeve-t-shirt-d01-05041w-wht?variant=49", ["4", "5"])])
+
+# Neighbour doesn't split: its state keys must not change under it.
+check("neighbour still yields one plain Stock per product",
+      [st.url for st in nb._stocks_for(dict(shirt, options=[
+          {"name": "Color", "position": 2}, {"name": "Size", "position": 1}]))],
+      ["https://www.shopneighbour.com/en-us/products/comoli-mens-comoli-shirt-black-aw26"])
+
 # ── 12. Pushover chunking ───────────────────────────────────────────────
 many = [(f"🔔 Item number {i} — size 4\nhttps://www.comoli.jp/mailorder/item_{i}",
          f"https://www.comoli.jp/mailorder/item_{i}") for i in range(30)]
@@ -329,12 +438,17 @@ check("oversized line keeps its URL intact",
       body.endswith("https://www.comoli.jp/mailorder/item_x"), True)
 
 # ── 13. Adapter registry ────────────────────────────────────────────────
-# Only COMOLI is watched, at its own store and at Neighbour. A brand that
+# Only COMOLI is watched, at its own store and four stockists. A brand that
 # comes back by accident would start pushing again with nobody expecting it.
-check("exactly the two COMOLI shops are registered",
-      sorted(ADAPTERS), ["comoli", "neighbour-comoli"])
-check("the two COMOLI shops are separate sites",
-      len({ADAPTERS["comoli"].key, ADAPTERS["neighbour-comoli"].key}), 2)
+check("exactly the five COMOLI shops are registered",
+      sorted(ADAPTERS), ["comoli", "coverchord-comoli", "incu-comoli",
+                         "mohawk-comoli", "neighbour-comoli"])
+check("the COMOLI shops are separate sites",
+      len({a.key for a in ADAPTERS.values()}), 5)
+check("every shop's push title is distinct",
+      len({a.label for a in ADAPTERS.values()}), 5)
+check("every shop watches 4 and 5",
+      {a.normalized_targets for a in ADAPTERS.values()}, {("4", "5")})
 check("resolve() with no args returns every site", len(resolve()), len(ADAPTERS))
 check("resolve() honours an explicit key",
       [a.key for a in resolve(["neighbour-comoli"])], ["neighbour-comoli"])

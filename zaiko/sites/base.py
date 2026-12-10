@@ -12,6 +12,7 @@ as news, notifying, and the failure alarms — is shared and lives in runner.py.
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from typing import Iterator
 
@@ -49,8 +50,17 @@ def normalize_size(raw: str) -> str:
 
     '2_INT', '2-int', ' 2 INT ' all become '2-INT', so target_sizes can be
     written the obvious way and still match.
+
+    NFKC first, because Japanese shops type sizes by hand and a full-width
+    '４' is a different string from '4'. Without it a size 4 in stock reads
+    as "in stock, nothing in your size": a healthy run, and silence over the
+    one thing being watched for. Seen in a live Shopify feed (DIVERSE, Dec
+    2026); comoli.py has folded its own text this way since it met the same
+    thing, but every adapter's sizes pass through here, so this is where it
+    belongs. Harmless on ASCII, so existing state is unchanged.
     """
-    return re.sub(r"[\s_\-]+", "-", str(raw).strip().upper())
+    folded = unicodedata.normalize("NFKC", str(raw))
+    return re.sub(r"[\s_\-]+", "-", folded.strip().upper())
 
 
 class SiteAdapter:

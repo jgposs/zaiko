@@ -4,12 +4,15 @@ from __future__ import annotations
 
 from .base import SiteAdapter
 from .comoli import Comoli
+from .coverchord import Coverchord
+from .incu import Incu
+from .mohawk import Mohawk
 from .neighbour import Neighbour
 
 ADAPTERS: dict[str, SiteAdapter] = {
-    # COMOLI only, at two shops. Graphpaper and KENT were removed in December
+    # COMOLI only, at five shops. Graphpaper and KENT were removed in December
     # 2026; their adapters are in git history if a brand like them comes back.
-    a.key: a for a in (Comoli(), Neighbour())
+    a.key: a for a in (Comoli(), Neighbour(), Coverchord(), Mohawk(), Incu())
 }
 
 
