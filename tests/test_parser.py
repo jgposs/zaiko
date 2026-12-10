@@ -9,6 +9,7 @@ from zaiko.sites import ADAPTERS, resolve
 from zaiko.sites.base import normalize_size
 from zaiko.sites.comoli import Comoli
 from zaiko.sites.coverchord import Coverchord
+from zaiko.sites.incu import Incu
 from zaiko.sites.mohawk import Mohawk
 from zaiko.sites.neighbour import Neighbour
 from zaiko.sites.shopify import ShopifyCollectionAdapter
@@ -387,6 +388,19 @@ check("mohawk passes the IT scale through untouched",
           {"id": 1, "option1": "Black", "option2": "IT48", "available": True}]))],
       [["IT48"]])
 
+# Incu: British spelling of the colour option, no market prefix.
+ic = Incu()
+ic_tee = {"handle": "cotton-waffle-long-sleeve-t-shirt-d01-05041w-wht",
+          "title": "Cotton Waffle Long Sleeve T-Shirt",
+          "options": [{"name": "Colour", "position": 1}, {"name": "Size", "position": 2}],
+          "variants": [{"id": 50, "option1": "WHITE", "option2": "4", "available": True},
+                       {"id": 51, "option1": "WHITE", "option2": "5", "available": True},
+                       {"id": 49, "option1": "WHITE", "option2": "3", "available": False}]}
+check("incu reads Colour/Size per colour",
+      [(st.url, st.sizes) for st in ic._stocks_for(ic_tee)],
+      [("https://www.incu.com/products/"
+        "cotton-waffle-long-sleeve-t-shirt-d01-05041w-wht?variant=49", ["4", "5"])])
+
 # Neighbour doesn't split: its state keys must not change under it.
 check("neighbour still yields one plain Stock per product",
       [st.url for st in nb._stocks_for(dict(shirt, options=[
@@ -421,14 +435,15 @@ check("oversized line keeps its URL intact",
       body.endswith("https://www.comoli.jp/mailorder/item_x"), True)
 
 # ── 13. Adapter registry ────────────────────────────────────────────────
-# Only COMOLI is watched, at its own store and three stockists. A brand that
+# Only COMOLI is watched, at its own store and four stockists. A brand that
 # comes back by accident would start pushing again with nobody expecting it.
-check("exactly the four COMOLI shops are registered",
-      sorted(ADAPTERS), ["comoli", "coverchord-comoli", "mohawk-comoli", "neighbour-comoli"])
+check("exactly the five COMOLI shops are registered",
+      sorted(ADAPTERS), ["comoli", "coverchord-comoli", "incu-comoli",
+                         "mohawk-comoli", "neighbour-comoli"])
 check("the COMOLI shops are separate sites",
-      len({a.key for a in ADAPTERS.values()}), 4)
+      len({a.key for a in ADAPTERS.values()}), 5)
 check("every shop's push title is distinct",
-      len({a.label for a in ADAPTERS.values()}), 4)
+      len({a.label for a in ADAPTERS.values()}), 5)
 check("every shop watches 4 and 5",
       {a.normalized_targets for a in ADAPTERS.values()}, {("4", "5")})
 check("resolve() with no args returns every site", len(resolve()), len(ADAPTERS))

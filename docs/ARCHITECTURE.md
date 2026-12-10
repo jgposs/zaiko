@@ -16,6 +16,7 @@ run.py                  CLI: --site, --dry-run, --seed, --list
               neighbour.py    COMOLI at Neighbour — Shopify feed
               coverchord.py   COMOLI at COVERCHORD — Shopify feed, per colour
               mohawk.py       COMOLI at Mohawk — Shopify feed, per colour
+              incu.py         COMOLI at Incu — Shopify feed, per colour
 ```
 
 ## The one invariant

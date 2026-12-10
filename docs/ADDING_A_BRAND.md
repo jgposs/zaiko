@@ -132,7 +132,7 @@ one `Stock` per colour with its own URL and its own state entry, the way COMOLI
 gets one URL per colour for free. For a Shopify shop, set
 `split_by_colour = True` and the base class does it, keyed on
 `?variant=<lowest variant id of the colour>` so the state key is stable and the
-push opens on that colour (COVERCHORD and Mohawk use it). Override
+push opens on that colour (COVERCHORD, Mohawk and Incu use it). Override
 `_stocks_for` for anything more particular; it is also how an adapter watches
 only part of a catalogue. `kent.py` did both (one product, one colour) and is
 the worked example in git history, removed in December 2026.
