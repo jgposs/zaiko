@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import time
+import unicodedata
 from typing import Iterator
 
 from .base import SiteAdapter, SiteLooksBroken, SiteUnavailable, Stock
@@ -30,6 +31,26 @@ MAX_PAGES = 20           # backstop against a pagination bug looping forever
 # Guessing wrong used to record the colour as the size, which matches no
 # target, so the brand would have gone silent forever with nothing to notice.
 SIZE_OPTION_NAMES = ("size", "sizes", "サイズ", "サイズ名")
+COLOUR_OPTION_NAMES = ("color", "colour", "カラー", "色")
+
+
+def _option_position(product: dict, candidates: tuple[str, ...]) -> int | None:
+    """Which optionN holds this attribute, from the product's own option list."""
+    for option in product.get("options") or []:
+        if not isinstance(option, dict):
+            continue
+        # NFKC so a half-width ｻｲｽﾞ is still サイズ; a missed size option makes
+        # the product unknown, which alarms eventually but reads nothing.
+        name = unicodedata.normalize("NFKC", str(option.get("name", ""))).strip().lower()
+        if not any(candidate in name for candidate in candidates):
+            continue
+        try:
+            position = int(option.get("position"))
+        except (TypeError, ValueError):
+            continue
+        if 1 <= position <= 3:
+            return position
+    return None
 
 
 class ShopifyCollectionAdapter(SiteAdapter):
@@ -45,22 +66,44 @@ class ShopifyCollectionAdapter(SiteAdapter):
         prefix = self.product_url_prefix or f"{self.base_url}/products"
         return f"{prefix}/{handle}"
 
+    # Set on a shop whose products come in several colours. One product is
+    # then several answers to "is it in stock in a 4?" and is read as one
+    # Stock per colour — see `_stocks_for`.
+    split_by_colour: bool = False
+
     # ── helpers ─────────────────────────────────────────────────
     @staticmethod
     def _size_option_position(product: dict) -> int | None:
         """Which optionN holds the size, from the product's own option list."""
-        for option in product.get("options") or []:
-            name = str(option.get("name", "")).strip().lower()
-            if not any(candidate in name for candidate in SIZE_OPTION_NAMES):
-                continue
-            position = option.get("position")
-            try:
-                position = int(position)
-            except (TypeError, ValueError):
-                continue
-            if 1 <= position <= 3:
-                return position
-        return None
+        return _option_position(product, SIZE_OPTION_NAMES)
+
+    @staticmethod
+    def _sizes_in_stock(variants: list, position: int) -> list[str] | None:
+        """Sizes of the available variants, or None if one can't be named."""
+        sizes = []
+        for variant in variants:
+            if not isinstance(variant, dict) or not variant.get("available"):
+                continue                    # sold out; its size doesn't matter
+
+            raw = variant.get(f"option{position}")
+            if raw is None or not str(raw).strip():
+                # The options list promised the size at this position and this
+                # variant hasn't got one. Shopify sends every variant all three
+                # option slots and nulls the unused ones, so `.get(..., "")`
+                # returns None here rather than the default, and str() would
+                # turn it into the literal "None" — a size that normalises to
+                # NONE, matches no target, and reads to the engine as a
+                # confident "in stock, nothing in your size". That is a silent
+                # miss on a garment that may well be sitting there in a 4.
+                # An available variant whose size we cannot name means we
+                # cannot answer for this product at all.
+                return None
+
+            sizes.append(str(raw).strip())
+
+        # No available variants is a real answer — sold out in every size —
+        # and must stay [] rather than becoming unknown.
+        return sizes
 
     def _stock_for(self, product: dict) -> Stock:
         handle = str(product.get("handle") or "").strip()
@@ -78,30 +121,58 @@ class ShopifyCollectionAdapter(SiteAdapter):
             # the option, would silence the whole catalogue with no alarm.
             return Stock(name=name, url=url, sizes=None)
 
-        sizes = []
-        for variant in product.get("variants") or []:
-            if not variant.get("available"):
-                continue                    # sold out; its size doesn't matter
-
-            raw = variant.get(f"option{position}")
-            if raw is None or not str(raw).strip():
-                # The options list promised the size at this position and this
-                # variant hasn't got one. Shopify sends every variant all three
-                # option slots and nulls the unused ones, so `.get(..., "")`
-                # returns None here rather than the default, and str() would
-                # turn it into the literal "None" — a size that normalises to
-                # NONE, matches no target, and reads to the engine as a
-                # confident "in stock, nothing in your size". That is a silent
-                # miss on a garment that may well be sitting there in a 4.
-                # An available variant whose size we cannot name means we
-                # cannot answer for this product at all.
-                return Stock(name=name, url=url, sizes=None)
-
-            sizes.append(str(raw).strip())
-
-        # No available variants is a real answer — sold out in every size —
-        # and must stay [] rather than becoming unknown.
+        sizes = self._sizes_in_stock(product.get("variants") or [], position)
         return Stock(name=name, url=url, sizes=sizes)
+
+    def _stocks_by_colour(self, product: dict) -> Iterator[Stock]:
+        """One Stock per colour the product's variants carry.
+
+        Read across colours, a parka in Black and Brown reports "4 in stock"
+        while either has it, so when Black/4 sells and Brown/4 arrives the
+        set never changes and nothing is sent. Split, each colour has its own
+        state entry and its own restock to announce.
+        """
+        handle = str(product.get("handle") or "").strip()
+        colour_pos = _option_position(product, COLOUR_OPTION_NAMES)
+        variants = product.get("variants")
+        if colour_pos is None or not handle or not isinstance(variants, list):
+            # No colour dimension (or a shape we don't know): the plain
+            # whole-product reading is the right answer, and it handles the
+            # unknown cases itself.
+            yield self._stock_for(product)
+            return
+
+        size_pos = self._size_option_position(product)
+        title = product.get("title") or handle
+
+        # Group by the colour each variant declares, keeping first-seen order
+        # only for log readability; identity comes from the variant ids.
+        groups: dict[str, list] = {}
+        for variant in variants:
+            colour = variant.get(f"option{colour_pos}") if isinstance(variant, dict) else None
+            if colour is None or not str(colour).strip():
+                # A variant we can't place in a colour could be the very 4 we
+                # want. Unknown for the product as a whole, under the plain
+                # product URL, rather than guessing which colour owns it.
+                yield Stock(name=title, url=self.product_url(handle), sizes=None)
+                return
+            groups.setdefault(str(colour).strip(), []).append(variant)
+
+        for colour, members in groups.items():
+            name = f"{title} ({colour})"
+            # The URL is the state key, so it has to be stable run to run:
+            # the lowest variant id of the colour, not whichever came first.
+            # `?variant=` is also what makes the push open on that colour.
+            ids = [v.get("id") for v in members if isinstance(v.get("id"), int)]
+            if not ids:
+                yield Stock(name=name, url=self.product_url(handle), sizes=None)
+                continue
+            url = f"{self.product_url(handle)}?variant={min(ids)}"
+            if size_pos is None:
+                yield Stock(name=name, url=url, sizes=None)
+                continue
+            yield Stock(name=name, url=url,
+                        sizes=self._sizes_in_stock(members, size_pos))
 
     def _stocks_for(self, product: dict) -> Iterator[Stock]:
         """The Stocks one feed product becomes. One, by default.
@@ -113,7 +184,10 @@ class ShopifyCollectionAdapter(SiteAdapter):
         watches only part of a catalogue: yield nothing for a product and it
         is simply not tracked.
         """
-        yield self._stock_for(product)
+        if self.split_by_colour:
+            yield from self._stocks_by_colour(product)
+        else:
+            yield self._stock_for(product)
 
     # ── the engine's entry point ────────────────────────────────
     def collect(self, session, fetch) -> Iterator[Stock]:

@@ -182,3 +182,30 @@ pattern this repo keeps meeting. "No check-in on a seed run" counted pushes,
 but seed mode's sender only prints, so it could not fail. Mutation testing
 caught it, and it now checks what was printed.
 
+
+## December 2026: two more COMOLI stockists, and full-width sizes
+
+James asked for shops that sometimes get COMOLI in a 4 or 5. Of six Shopify
+candidates he chose COVERCHORD (Tokyo; he knows the shop) and Mohawk General
+Store (LA; size 4 in stock the day it was checked). Incu (Sydney), Harresoe,
+Collect Store and DIVERSE were also found and left for later.
+
+**New: per-colour reading in the Shopify base.** COVERCHORD lists BLACK and
+BROWN on one handle. Read as one product, a 4 in either colour keeps "4 in
+stock" true, so Black/4 selling out while Brown/4 arrives changes nothing and
+sends nothing. `split_by_colour` makes each colour its own Stock, keyed by the
+lowest variant id of that colour (`?variant=`), which is stable run to run and
+opens the right colour from the push. Neighbour doesn't set it, so its state
+keys are unchanged.
+
+**Fixed: `normalize_size` didn't fold full-width digits.** Found while reading
+DIVERSE's feed, where one parka's size 4 is `４`. comoli.py already folded
+NFKC on its own, but nothing else did, so any other shop typing sizes by hand
+would read a 4 in stock as "nothing in your size": a green run, and silence.
+NFKC in the shared normaliser is a no-op on ASCII, and `state.json` held no
+non-ASCII sizes, so no existing entry changes.
+
+**Not seeded on purpose.** Seeding hides whatever is in stock at seed time. The
+point of adding these shops is the size 4s they have, so the first run is left
+to announce them; both collections are small (Mohawk had 15 products, four
+with a size 4 variant).

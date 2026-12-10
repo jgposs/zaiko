@@ -12,6 +12,7 @@ from zaiko import config, runner
 from zaiko.sites import ADAPTERS
 from zaiko.sites.base import SiteLooksBroken, SiteUnavailable, Stock, SiteAdapter
 from zaiko.sites.comoli import Comoli
+from zaiko.sites.coverchord import Coverchord
 from zaiko.sites.neighbour import Neighbour
 from zaiko.state import load_state
 
@@ -783,5 +784,60 @@ rc = runner.run()
 check("restock after seeding still alerts", len(sent), 1)
 check("that alert is the tee in size 4",
       "TEE" in sent[0][1] and "size 4" in sent[0][1], True)
+
+# ── COVERCHORD: colour handoff, and a full-width size ───────────────────
+# Read across colours, a 4 moving from BLACK to BROWN keeps "4 in stock" true
+# and sends nothing. Per colour, the BROWN restock is its own news.
+ADAPTERS.clear()
+cc = Coverchord()
+cc.request_delay = 0
+ADAPTERS["coverchord-comoli"] = cc
+config.STATE_FILE = tmp / "cc.json"
+
+CC_FEED = {"products": [
+    {"handle": "vcl-c4508", "title": "WAFFLE ZIP PARKA",
+     "options": [{"name": "カラー", "position": 1}, {"name": "サイズ", "position": 2}],
+     "variants": [
+         {"id": 11, "option1": "BLACK", "option2": "4", "available": True},
+         {"id": 21, "option1": "BROWN", "option2": "4", "available": False}]},
+    {"handle": "vcl-p4517", "title": "REVERSIBLE PANTS",
+     "options": [{"name": "カラー", "position": 1}, {"name": "サイズ", "position": 2}],
+     "variants": [
+         {"id": 31, "option1": "BLACK", "option2": "3", "available": True},
+         {"id": 32, "option1": "BLACK", "option2": "４", "available": False}]},
+]}
+CC_URL = "https://coverchord.com/en/collections/comoli/products.json?limit=250&page=1"
+BLACK = "https://coverchord.com/en/products/vcl-c4508?variant=11"
+BROWN = "https://coverchord.com/en/products/vcl-c4508?variant=21"
+runner.fetch = lambda session, url: json.dumps(CC_FEED) if url == CC_URL else None
+
+sent.clear()
+rc = runner.run()
+check("coverchord run is healthy", rc, 0)
+check("coverchord alerted on black 4 only",
+      (len(sent), BLACK in sent[0][1], BROWN in sent[0][1]), (1, True, False))
+check("the push title names coverchord", "COVERCHORD" in sent[0][0], True)
+check("brown is recorded as sold out, separately", sizes_for(BROWN, "coverchord-comoli"), [])
+
+v = CC_FEED["products"][0]["variants"]
+v[0]["available"], v[1]["available"] = False, True
+sent.clear()
+rc = runner.run()
+check("black selling out while brown arrives still alerts", len(sent), 1)
+check("that alert is the brown parka", BROWN in sent[0][1], True)
+
+# A hand-typed full-width ４ coming into stock must alert like a 4.
+CC_FEED["products"][1]["variants"][1]["available"] = True
+sent.clear()
+rc = runner.run()
+check("a full-width ４ restock alerts", len(sent), 1)
+check("that alert is the pants in size 4",
+      "REVERSIBLE PANTS" in sent[0][1] and "size 4" in sent[0][1], True)
+check("the full-width size is stored as ASCII",
+      sizes_for("https://coverchord.com/en/products/vcl-p4517?variant=31",
+                "coverchord-comoli"), ["3", "4"])
+
+sent.clear()
+check("coverchord is silent when nothing changed", (runner.run(), len(sent)), (0, 0))
 
 report("All end-to-end checks passed.")

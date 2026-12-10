@@ -110,7 +110,9 @@ Once in a while:
 - Is there a recent successful `Zaiko Stock Monitor` run in the Actions tab?
 - Does `python3 run.py --dry-run` still report plausible product counts?
   (17 for Comoli and 59 for Neighbour on 9 December 2026, from the Actions
-  log; Comoli was 27 in August, and the count moves with the season.)
+  log; Comoli was 27 in August, and the count moves with the season.
+  COVERCHORD and Mohawk were added on 10 December 2026 with no Mac
+  dry-run yet; Mohawk's feed held 15 products that day.)
 - Does `git log state.json` show changes on days something actually dropped?
 
 A run that succeeds while reading zero products is the failure mode with no

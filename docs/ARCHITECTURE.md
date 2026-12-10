@@ -14,6 +14,8 @@ run.py                  CLI: --site, --dry-run, --seed, --list
               shopify.py      shared reader for Shopify collection feeds
               comoli.py       COMOLI      — scrapes HTML
               neighbour.py    COMOLI at Neighbour — Shopify feed
+              coverchord.py   COMOLI at COVERCHORD — Shopify feed, per colour
+              mohawk.py       COMOLI at Mohawk — Shopify feed, per colour
 ```
 
 ## The one invariant

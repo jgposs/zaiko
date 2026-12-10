@@ -129,10 +129,13 @@ it — a wrong alert, and then M is recorded as in stock, so the colour you
 actually wanted has no change to announce when it returns. Silence, arrived at
 through an alert. When colour matters, make it part of the product identity:
 one `Stock` per colour with its own URL and its own state entry, the way COMOLI
-gets one URL per colour for free. Override `_stocks_for` for this; it is also
-how an adapter watches only part of a catalogue. `kent.py` did both (one
-product, one colour) and is the worked example in git history, removed in
-December 2026 along with its tests.
+gets one URL per colour for free. For a Shopify shop, set
+`split_by_colour = True` and the base class does it, keyed on
+`?variant=<lowest variant id of the colour>` so the state key is stable and the
+push opens on that colour (COVERCHORD and Mohawk use it). Override
+`_stocks_for` for anything more particular; it is also how an adapter watches
+only part of a catalogue. `kent.py` did both (one product, one colour) and is
+the worked example in git history, removed in December 2026.
 
 **Not every Shopify endpoint reports stock.** `/products/<handle>.json` — the
 one that matches the URL in your browser — returns variants with no `available`
@@ -159,6 +162,10 @@ Python matches any Unicode digit, while the token check used `[0-6]`. A size
 typed as a full-width `４` passed the first and failed the second, and vanished
 — neither in stock nor sold out, so nothing looked wrong. Normalise (NFKC)
 before matching, and make sure the two checks agree on what a digit is.
+Shopify feeds do it too: DIVERSE's has a parka whose size 4 is `４`.
+`normalize_size` now folds NFKC for every adapter, so yield it as the shop
+spells it; until December 2026 it didn't, and a full-width 4 from any shop but
+comoli.jp would have read as "nothing in your size".
 
 **Sizes are per brand and don't share a namespace.** Graphpaper (since
 removed) ran 1–3 for garments and 7.5–11 for footwear. A target of `2` is unambiguous today, but two

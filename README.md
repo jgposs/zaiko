@@ -102,6 +102,8 @@ zaiko/
     shopify.py          shared reader for Shopify collection feeds
     comoli.py           COMOLI — scrapes comoli.jp/mailorder
     neighbour.py        COMOLI at Neighbour — Shopify feed
+    coverchord.py       COMOLI at COVERCHORD — Shopify feed, per colour
+    mohawk.py           COMOLI at Mohawk General Store — Shopify feed, per colour
 tests/
   test_parser.py        parsing and message handling, offline
   test_e2e.py           full runs with the network stubbed out
@@ -113,6 +115,8 @@ tests/
 |---|---|---|---|
 | `comoli` | COMOLI | 4, 5 | scrapes the mail order listing, then each product page |
 | `neighbour-comoli` | COMOLI, at the Neighbour store | 4, 5 | reads the Shopify `products.json` feed for the comoli-mens collection |
+| `coverchord-comoli` | COMOLI, at COVERCHORD (Tokyo) | 4, 5 | Shopify feed for the `/en` comoli collection, one entry per colour |
+| `mohawk-comoli` | COMOLI, at Mohawk General Store (LA) | 4, 5 | Shopify feed for the comoli-men collection, one entry per colour |
 
 Only COMOLI is watched today. Graphpaper and KENT were watched until December
 2026; their adapters are in git history (`zaiko/sites/graphpaper.py`,
