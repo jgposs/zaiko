@@ -159,7 +159,9 @@ class ShopifyCollectionAdapter(SiteAdapter):
             groups.setdefault(str(colour).strip(), []).append(variant)
 
         for colour, members in groups.items():
-            name = f"{title} ({colour})"
+            # Mohawk's titles already end "in Black"; don't say it twice.
+            name = title if colour.casefold() in str(title).casefold() \
+                else f"{title} ({colour})"
             # The URL is the state key, so it has to be stable run to run:
             # the lowest variant id of the colour, not whichever came first.
             # `?variant=` is also what makes the push open on that colour.

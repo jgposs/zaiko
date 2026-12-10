@@ -383,6 +383,9 @@ check("mohawk reads Color/Size per colour",
       [("Comoli Denim Belted Pant (Black)",
         "https://www.mohawkgeneralstore.com/products/comoli-denim-belted-pant?variant=7",
         ["4"])])
+check("a title that already names the colour isn't repeated",
+      [st.name for st in mh._stocks_for(dict(mh_pant, title="Denim Belted Pant in Black"))],
+      ["Denim Belted Pant in Black"])
 check("mohawk passes the IT scale through untouched",
       [st.sizes for st in mh._stocks_for(dict(mh_pant, variants=[
           {"id": 1, "option1": "Black", "option2": "IT48", "available": True}]))],
