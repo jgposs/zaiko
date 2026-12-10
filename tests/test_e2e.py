@@ -12,8 +12,6 @@ from zaiko import config, runner
 from zaiko.sites import ADAPTERS
 from zaiko.sites.base import SiteLooksBroken, SiteUnavailable, Stock, SiteAdapter
 from zaiko.sites.comoli import Comoli
-from zaiko.sites.graphpaper import Graphpaper
-from zaiko.sites.kent import Kent
 from zaiko.sites.neighbour import Neighbour
 from zaiko.state import load_state
 
@@ -36,15 +34,21 @@ PAGES = {
 }
 
 sent: list = []
+priorities: list = []
 delivery_ok = [True]          # flip to simulate Pushover refusing
 
 
 def fake_notify(title, message, url="", url_title="", priority=0):
     sent.append((title, message, url))
+    priorities.append(priority)
     return delivery_ok[0]
 
 
 runner.notify = fake_notify
+# The weekly check-in fires on Sundays (JST). Off by default so the push
+# counts below don't depend on what day the suite runs; it has its own tests.
+real_heartbeat_due = runner._heartbeat_due
+runner._heartbeat_due = lambda now: False
 runner.have_credentials = lambda: True
 runner.fetch = lambda session, url: PAGES.get(url)
 
@@ -456,71 +460,11 @@ check("the crash was reported", sum("crashed" in t for t, _, _ in sent), 1)
 check("other sites still ran despite the crash",
       "example" in load_state() and "comoli" in load_state(), True)
 
-# ── Graphpaper: the Shopify JSON path, end to end ──────────────────────
 del ADAPTERS["comoli"]
 del ADAPTERS["example"]
 del ADAPTERS["boom"]
-gp = Graphpaper()
-gp.request_delay = 0
-ADAPTERS["graphpaper"] = gp
-config.STATE_FILE = tmp / "gp.json"
-
-GP_FEED = {"products": [
-    {"handle": "jacket-a", "title": "WOOL RIPSTOP SHIRT JACKET",
-     "options": [{"name": "Color name", "position": 1},
-                 {"name": "Size", "position": 2}],
-     "variants": [{"option1": "ASH", "option2": "1", "available": True},
-                  {"option1": "ASH", "option2": "2", "available": False}]},
-    {"handle": "coat-b", "title": "STAND COLLAR COAT",
-     "options": [{"name": "Color name", "position": 1},
-                 {"name": "Size", "position": 2}],
-     "variants": [{"option1": "NAVY", "option2": "2_INT", "available": True}]},
-]}
-GP_URL = ("https://eng.graphpaper-tokyo.com/collections/mens-global"
-          "/products.json?limit=250&page=1")
-COAT_B = "https://eng.graphpaper-tokyo.com/products/coat-b"
-
-runner.fetch = lambda session, url: json.dumps(GP_FEED) if url == GP_URL else None
-sent.clear()
-rc = runner.run()
-check("graphpaper run is healthy", rc, 0)
-check("graphpaper alerted once", len(sent), 1)
-check("graphpaper alerted on the 2_INT coat", "STAND COLLAR COAT" in sent[0][1], True)
-check("graphpaper did not alert on the sold-out size 2 jacket",
-      "SHIRT JACKET" in sent[0][1], False)
-check("graphpaper normalised the underscore spelling",
-      sizes_for(COAT_B, "graphpaper"), ["2-INT"])
-
-GP_FEED["products"][0]["variants"][1]["available"] = True
-sent.clear()
-rc = runner.run()
-check("graphpaper alerts when size 2 restocks", len(sent), 1)
-check("that alert is the jacket", "SHIRT JACKET" in sent[0][1], True)
-
-sent.clear()
-check("graphpaper is silent when nothing changed", (runner.run(), len(sent)), (0, 0))
-
-# A malformed feed must alarm and leave the memory intact.
-before_gp = dict(load_state()["graphpaper"])
-runner.fetch = lambda session, url: "<html>not json</html>"
-sent.clear()
-rc = runner.run()
-check("graphpaper alarms on a non-JSON feed", rc, 1)
-check("graphpaper named it as broken", "broken" in sent[0][0], True)
-check("broken feed did not touch saved stock", load_state()["graphpaper"], before_gp)
-
-runner.fetch = lambda session, url: json.dumps({"items": []})
-sent.clear()
-check("graphpaper alarms on an unexpected JSON shape", runner.run(), 1)
-
-runner.fetch = lambda session, url: None
-sent.clear()
-rc = runner.run()
-check("graphpaper alarms when unreachable", rc, 1)
-check("graphpaper unreachable text", "unreachable" in sent[0][0], True)
 
 # ── Neighbour: a second shop for a brand already watched ───────────────
-del ADAPTERS["graphpaper"]
 nb = Neighbour()
 nb.request_delay = 0
 ADAPTERS["neighbour-comoli"] = nb
@@ -565,6 +509,27 @@ check("that alert is the shirt", "Comoli Shirt Black" in sent[0][1], True)
 sent.clear()
 check("neighbour is silent when nothing changed", (runner.run(), len(sent)), (0, 0))
 
+# A malformed feed must alarm and leave the memory intact. (These ran against
+# Graphpaper until it was removed; the Shopify reader they guard is shared.)
+before_nb = dict(load_state()["neighbour-comoli"])
+runner.fetch = lambda session, url: "<html>not json</html>"
+sent.clear()
+rc = runner.run()
+check("a non-JSON feed alarms", rc, 1)
+check("that alarm says the monitor may be broken", "broken" in sent[0][0], True)
+check("the broken feed did not touch saved stock",
+      load_state()["neighbour-comoli"], before_nb)
+
+runner.fetch = lambda session, url: json.dumps({"items": []})
+sent.clear()
+check("an unexpected JSON shape alarms", runner.run(), 1)
+
+runner.fetch = lambda session, url: None
+sent.clear()
+rc = runner.run()
+check("an unreachable feed alarms", rc, 1)
+check("that alarm says unreachable", "unreachable" in sent[0][0], True)
+
 # The trap this store actually sets. A collection that is renamed, unpublished
 # or deleted answers HTTP 200 with an empty product list — not a 404 — which
 # is indistinguishable from a healthy feed to anything that only checks the
@@ -608,10 +573,13 @@ rc = runner.run()
 check("a half-unreadable run is still healthy", rc, 0)
 check("the readable product still alerted", len(sent), 1)
 check("that alert is the trousers", "Wool Trousers Grey" in sent[0][1], True)
-# The point: nothing was recorded for the product we couldn't read, so it is
+# The point: no sizes were recorded for the product we couldn't read, so it is
 # re-derived next run instead of being remembered as checked-and-uninteresting.
-check("the unreadable product was not recorded at all",
-      BAD_URL in load_state()["neighbour-comoli"], False)
+# (It does get an entry, holding only when the trouble started — see below.)
+check("the unreadable product has no recorded sizes",
+      "sizes" in load_state()["neighbour-comoli"].get(BAD_URL, {}), False)
+check("but it is marked as unreadable",
+      "unreadable_since" in load_state()["neighbour-comoli"].get(BAD_URL, {}), True)
 
 # And when the whole feed reads that way, it is not a quiet day — it is a run
 # that understood nothing, and has to say so.
@@ -625,74 +593,169 @@ check("the alarm says the products were unreadable",
       "unreadable" in sent[0][0], True)
 check("nothing was written for it", load_state().get("neighbour-comoli", {}), {})
 
-# ── KENT: a watched product that vanishes must alarm, not go quiet ─────
+# ── An adapter that finds nothing to watch must alarm, not go quiet ────
+# A delisted product, a renamed handle or a filter that stops matching all
+# end the same way: a "healthy" run that checked nothing. (Guarded by KENT's
+# tests until KENT was removed; the guard itself is the runner's.)
 del ADAPTERS["neighbour-comoli"]
-kent = Kent(); kent.request_delay = 0
-ADAPTERS["kent"] = kent
-config.STATE_FILE = tmp / "kent.json"
-
-K_URL = "https://www.wearkent.com/products.json?limit=250&page=1"
-K_KEY = ("https://www.wearkent.com/products/"
-         "mens-organic-cotton-classic-boxer#Charcoal-Black")
 
 
-def kent_feed(available):
-    return {"products": [
-        {"handle": "mens-organic-cotton-classic-boxer", "title": "Breather Boxer",
-         "options": [{"name": "Size", "position": 1, "values": ["M", "L"]},
-                     {"name": "Color", "position": 2,
-                      "values": ["Charcoal Black", "Sand (Undyed)"]}],
-         "variants": [{"option1": s, "option2": c, "available": (s, c) in available}
-                      for s in ("M", "L") for c in ("Charcoal Black", "Sand (Undyed)")]},
-        # A product kent doesn't watch, in stock in M, to prove it stays out.
-        {"handle": "womens-something", "title": "Not Watched",
-         "options": [{"name": "Size", "position": 1}],
-         "variants": [{"option1": "M", "available": True}]},
-    ]}
+class Empty(SiteAdapter):
+    key = "empty"
+    label = "EMPTY"
+    listing_url = "https://empty.example/shop"
+    target_sizes = ("4",)
+    request_delay = 0
+
+    def collect(self, session, fetch):
+        return iter(())
 
 
-serve = [kent_feed(set())]
-runner.fetch = lambda session, url: json.dumps(serve[0]) if url == K_URL else None
-
+ADAPTERS["empty"] = Empty()
+config.STATE_FILE = tmp / "empty.json"
 sent.clear()
 rc = runner.run()
-check("kent run is healthy with nothing in stock", rc, 0)
-check("kent is silent when the watched colour is sold out", len(sent), 0)
-check("kent recorded the watched colour as sold out", sizes_for(K_KEY, "kent"), [])
-check("kent tracks only what it watches", len(load_state()["kent"]), 1)
-
-# The other colour restocking in M must not be reported, and must not be
-# recorded as M — otherwise the real restock later has nothing to announce.
-serve[0] = kent_feed({("M", "Sand (Undyed)")})
-sent.clear()
-check("another colour's M is not an alert", (runner.run(), len(sent)), (0, 0))
-check("and was not recorded as the watched colour's stock",
-      sizes_for(K_KEY, "kent"), [])
-
-# The one being waited for.
-serve[0] = kent_feed({("M", "Sand (Undyed)"), ("M", "Charcoal Black")})
-sent.clear()
-rc = runner.run()
-check("kent alerts when the watched colour returns in M", len(sent), 1)
-check("the alert names the colour", "Charcoal Black" in sent[0][1], True)
-check("the alert links to the watched colour", K_KEY in sent[0][1], True)
-
-sent.clear()
-check("kent is silent once it has been announced",
-      (runner.run(), len(sent)), (0, 0))
-
-# If the product is delisted or its handle changes, kent watches nothing at
-# all. That is not a quiet day — it is a monitor with nothing to monitor.
-before_kent = dict(load_state()["kent"])
-serve[0] = {"products": [{"handle": "womens-something", "title": "Not Watched",
-                          "options": [{"name": "Size", "position": 1}],
-                          "variants": [{"option1": "M", "available": True}]}]}
-sent.clear()
-rc = runner.run()
-check("kent alarms when the watched product is gone from the feed", rc, 1)
+check("an adapter that yields nothing alarms", rc, 1)
 check("that alarm says it produced nothing", "returned nothing" in sent[0][0], True)
-check("the vanished product did not lose its saved stock",
-      load_state()["kent"], before_kent)
+del ADAPTERS["empty"]
+
+# ── A product that stays unreadable must be named, not skipped forever ──
+# One unreadable page is skipped quietly, which is right for a blip. But a page
+# that changed shape stays unreadable, and below MAX_FAILURE_RATIO the run
+# still looks healthy every day — so that garment silently stops being
+# watched. After UNREADABLE_ALARM_DAYS it has to be named.
+ADAPTERS.clear()
+ADAPTERS["comoli"] = comoli
+config.STATE_FILE = tmp / "stuck.json"
+STUCK = {
+    "https://www.comoli.jp/mailorder": LISTING,
+    JACKET: "<p>2<span>/</span></p><p>4<span>/</span></p>",
+    TEE: "<p>1<span>/</span></p>",
+}
+runner.fetch = lambda session, url: STUCK.get(url)
+check("stuck: baseline run is healthy", run_comoli(), 0)
+
+STUCK[JACKET] = "<div>page redesigned, no size rows</div>"
+check("stuck: day one of an unreadable page is still healthy", run_comoli(), 0)
+check("stuck: and silent", len(sent), 0)
+marker = load_state()["comoli"][JACKET].get("unreadable_since")
+check("stuck: the day trouble started is recorded", bool(marker), True)
+check("stuck: the jacket's sizes are untouched", sizes_for(JACKET), ["2", "4"])
+
+# No churn: a product that stays broken must not rewrite its marker daily, or
+# every run of a broken page commits a diff. The clock has to move between the
+# runs or this passes for the wrong reason (same-second timestamps).
+real_datetime, runner.datetime = runner.datetime, AdvancingClock(
+    datetime.now(timezone.utc))
+before_bytes = config.STATE_FILE.read_bytes()
+run_comoli()
+runner.datetime = real_datetime
+check("stuck: a still-broken page leaves the state file byte-identical",
+      config.STATE_FILE.read_bytes(), before_bytes)
+
+# Age the marker past the threshold.
+state = load_state()
+state["comoli"][JACKET]["unreadable_since"] = (
+    datetime.now(timezone.utc)
+    - timedelta(days=config.UNREADABLE_ALARM_DAYS, minutes=1)
+).isoformat(timespec="seconds")
+config.STATE_FILE.write_text(json.dumps(state), encoding="utf-8")
+before_stuck = load_state()["comoli"]
+
+rc = run_comoli()
+check("stuck: an unreadable-for-days product makes the run unhealthy", rc, 1)
+check("stuck: exactly one push, the alarm", len(sent), 1)
+check("stuck: the alarm says it can't read a product",
+      "can't read 1 product" in sent[0][0], True)
+check("stuck: the alarm names the product",
+      "REVERSIBLE JACKET" in sent[0][1], True)
+check("stuck: the state is kept as it was, marker included",
+      load_state()["comoli"], before_stuck)
+
+# Recovery: no fake restock, and the marker goes.
+STUCK[JACKET] = "<p>2<span>/</span></p><p>4<span>/</span></p>"
+rc = run_comoli()
+check("stuck: recovery is healthy", rc, 0)
+check("stuck: recovery is not a fake restock", len(sent), 0)
+check("stuck: recovery clears the marker",
+      "unreadable_since" in load_state()["comoli"][JACKET], False)
+
+# A product that leaves the listing while marked is not "unreadable" — it is
+# gone, and pruning handles it. Alarming on it would be a false alarm daily.
+STUCK[JACKET] = "<div>broken</div>"
+run_comoli()
+state = load_state()
+state["comoli"][JACKET]["unreadable_since"] = "2020-01-01T00:00:00+00:00"
+config.STATE_FILE.write_text(json.dumps(state), encoding="utf-8")
+STUCK["https://www.comoli.jp/mailorder"] = '<a href="/mailorder/tee">TEE</a>'
+check("stuck: a marked product that left the site doesn't alarm",
+      (run_comoli(), len(sent)), (0, 0))
+
+# A product never read successfully still alerts as new once it can be read.
+config.STATE_FILE = tmp / "stuck-new.json"
+STUCK["https://www.comoli.jp/mailorder"] = LISTING
+STUCK[JACKET] = "<div>broken</div>"
+run_comoli()
+STUCK[JACKET] = "<p>4</p>"
+run_comoli()
+check("stuck: a never-read product alerts as new once readable",
+      len(sent) == 1 and "REVERSIBLE JACKET" in sent[0][1], True)
+
+# ── Weekly heartbeat: silence is only trustworthy if it is checked ──────
+from zaiko.config import HEARTBEAT_UTC_OFFSET_HOURS, HEARTBEAT_WEEKDAY  # noqa: E402
+
+# 2026-12-12 15:30 UTC is Sunday 00:30 in Japan; Saturday everywhere west.
+sunday_jst = datetime(2026, 12, 12, 15, 30, tzinfo=timezone.utc)
+check("heartbeat is due early Sunday JST even though it's Saturday in UTC",
+      real_heartbeat_due(sunday_jst), True)
+check("heartbeat is not due on Saturday JST",
+      real_heartbeat_due(sunday_jst - timedelta(hours=1)), False)
+check("heartbeat is still due on a run that fires 14 hours late",
+      real_heartbeat_due(sunday_jst + timedelta(hours=14)), True)
+
+runner._heartbeat_due = lambda now: True
+config.STATE_FILE = tmp / "heartbeat.json"
+STUCK[JACKET] = "<p>2<span>/</span></p>"
+# Seed mode's sender only prints, so counting pushes would pass whether or not
+# the check-in was attempted. Look at what it printed instead.
+import contextlib, io  # noqa: E402
+seed_out = io.StringIO()
+with contextlib.redirect_stdout(seed_out):
+    runner.run(seed=True)        # all sites: a --site run would skip it anyway
+check("heartbeat: never on a seed run", "check-in" in seed_out.getvalue(), False)
+
+sent.clear(); priorities.clear()
+rc = runner.run()
+check("heartbeat: a healthy Sunday run sends exactly the check-in",
+      (rc, [t for t, _, _ in sent]), (0, ["Zaiko: weekly check-in"]))
+check("heartbeat: it says how many products were read",
+      "COMOLI: 2 read, 0 unreadable, 0 alert(s)" in sent[0][1], True)
+check("heartbeat: it is low priority", priorities, [-1])
+before_hb = config.STATE_FILE.read_bytes()
+runner.run()
+check("heartbeat: it writes nothing to the state file",
+      config.STATE_FILE.read_bytes(), before_hb)
+
+sent.clear()
+runner.run(site_keys=["comoli"])
+check("heartbeat: not on a single-site run", len(sent), 0)
+
+# A broken site shows up in the check-in too, not only in its own alarm.
+runner.fetch = lambda session, url: None
+sent.clear()
+rc = runner.run()
+check("heartbeat: a failing site still gets a check-in",
+      any("check-in" in t for t, _, _ in sent), True)
+check("heartbeat: and the check-in flags it",
+      "COMOLI: ⚠️ failed" in [m for t, m, _ in sent if "check-in" in t][0], True)
+runner.fetch = lambda session, url: STUCK.get(url)
+
+# A check-in that doesn't arrive means alerts wouldn't either.
+delivery_ok[0] = False
+sent.clear()
+check("heartbeat: an undelivered check-in fails the run", runner.run(), 1)
+delivery_ok[0] = True
+runner._heartbeat_due = lambda now: False
 
 # ── Seed mode: record current stock silently, then stay quiet ───────────
 ADAPTERS.clear()

@@ -55,6 +55,7 @@ state left as it was. Nothing is lost; the alerts are re-derived next run.
 | `mostly unreadable` | more than half the products failed | rate limiting or a partial redesign |
 | `ran out of time` | site exceeded its time budget | alerts still sent; nothing pruned |
 | `crashed` | the adapter raised | a bug; other brands still ran |
+| `can't read N product(s)` | listed products unreadable for 3+ days | named in the push; the page changed shape — fix the parser |
 | `state file unreadable` | `state.json` won't parse | see recovery below |
 
 ## Recovery
@@ -84,14 +85,32 @@ at the account level, not a code failure. This once went unnoticed for six days.
 clone goes behind. `git pull --rebase && git push`. Pull *before* staging, or
 the pull refuses on a dirty index.
 
+## The weekly check-in
+
+The run that lands on Sunday in Japan sends `Zaiko: weekly check-in`, a quiet
+(priority −1) push listing each shop's products read, unreadable, and alerted.
+It is the only output of a healthy week, and that is its job:
+
+- **It arrived, counts look normal** — silence the rest of the week means
+  nothing new in your size.
+- **It arrived with a ⚠️ line** — that site had a problem this run; there will
+  be a matching alarm.
+- **It didn't arrive** — the monitor isn't running or Pushover isn't
+  delivering. Neither can report itself. Check the Actions tab for a Sunday
+  run, then dispatch one by hand.
+
+It is skipped on `--seed` and `--site` runs. A dropped Sunday schedule means no
+check-in that week; dispatch a run to confirm.
+
 ## Health check
 
-Nothing alerts when everything is fine, which is the point and also the risk.
+Nothing alerts when everything is fine except the check-in.
 Once in a while:
 
 - Is there a recent successful `Zaiko Stock Monitor` run in the Actions tab?
 - Does `python3 run.py --dry-run` still report plausible product counts?
-  (27 for Comoli, 232 for Graphpaper, as of August 2026.)
+  (17 for Comoli and 59 for Neighbour on 9 December 2026, from the Actions
+  log; Comoli was 27 in August, and the count moves with the season.)
 - Does `git log state.json` show changes on days something actually dropped?
 
 A run that succeeds while reading zero products is the failure mode with no

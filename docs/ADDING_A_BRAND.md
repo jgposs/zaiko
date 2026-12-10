@@ -45,7 +45,7 @@ Register it:
 # zaiko/sites/__init__.py
 from .yourbrand import YourBrand
 
-ADAPTERS = {a.key: a for a in (Comoli(), Graphpaper(), Neighbour(), YourBrand())}
+ADAPTERS = {a.key: a for a in (Comoli(), Neighbour(), YourBrand())}
 ```
 
 ## Check for a JSON feed first
@@ -59,12 +59,13 @@ curl -s "https://theshop.com/collections/<collection>/products.json?limit=250" |
 If that returns JSON, the shop is Shopify and you are done thinking about
 markup: every variant reports `available` as a boolean, and the whole catalogue
 arrives in one or two requests instead of one per product. A surprising number
-of small brand shops are Shopify — two of the three watched here are.
+of small brand shops are Shopify — three of the four ever watched here were.
 
 When it is, **don't write an adapter at all**: subclass
 `ShopifyCollectionAdapter` (`sites/shopify.py`), which already does the paging,
-the size-option hunting and the three-valued answer. `graphpaper.py` and
-`neighbour.py` are both a docstring and six class attributes. Set
+the size-option hunting and the three-valued answer. `neighbour.py` is a
+docstring and six class attributes, and so was `graphpaper.py` before it was
+removed (it is in git history). Set
 `product_url_prefix` if the store serves products under a market prefix
 (`/en-us/products/…`) rather than at `base_url/products`.
 
@@ -128,8 +129,10 @@ it — a wrong alert, and then M is recorded as in stock, so the colour you
 actually wanted has no change to announce when it returns. Silence, arrived at
 through an alert. When colour matters, make it part of the product identity:
 one `Stock` per colour with its own URL and its own state entry, the way COMOLI
-gets one URL per colour for free. `kent.py` does this by overriding
-`_stocks_for`, which is also how an adapter watches only part of a catalogue.
+gets one URL per colour for free. Override `_stocks_for` for this; it is also
+how an adapter watches only part of a catalogue. `kent.py` did both (one
+product, one colour) and is the worked example in git history, removed in
+December 2026 along with its tests.
 
 **Not every Shopify endpoint reports stock.** `/products/<handle>.json` — the
 one that matches the URL in your browser — returns variants with no `available`
@@ -151,8 +154,14 @@ is just the end of the collection.
 absolute, `http://`, and non-`www` links were silently dropped. Parse the host
 and path properly.
 
-**Sizes are per brand and don't share a namespace.** Graphpaper garments run
-1–3 and its footwear runs 7.5–11. A target of `2` is unambiguous today, but two
+**Typed text isn't always ASCII.** Comoli's row check used `\d`, which in
+Python matches any Unicode digit, while the token check used `[0-6]`. A size
+typed as a full-width `４` passed the first and failed the second, and vanished
+— neither in stock nor sold out, so nothing looked wrong. Normalise (NFKC)
+before matching, and make sure the two checks agree on what a digit is.
+
+**Sizes are per brand and don't share a namespace.** Graphpaper (since
+removed) ran 1–3 for garments and 7.5–11 for footwear. A target of `2` is unambiguous today, but two
 scales in one adapter is a latent collision — worth a thought if you add a brand
 where they overlap.
 

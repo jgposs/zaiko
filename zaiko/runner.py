@@ -13,15 +13,21 @@ from __future__ import annotations
 
 import copy
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
-from .config import MAX_FAILURE_RATIO, MAX_PUSHES_PER_SITE
+from .config import (HEARTBEAT_UTC_OFFSET_HOURS, HEARTBEAT_WEEKDAY,
+                     MAX_FAILURE_RATIO, MAX_PUSHES_PER_SITE,
+                     UNREADABLE_ALARM_DAYS)
 from .http import fetch, make_session
 from .notify import chunk_alerts, have_credentials, notify
 from .sites import resolve
 from .sites.base import SiteLooksBroken, SiteUnavailable, normalize_size
 from .state import (StateUnreadable, load_state, prune,
                     refresh_last_seen, save_state)
+
+# Bound once at import: tests swap runner.datetime for a fake clock, and
+# parsing a stored timestamp must not depend on what the clock is.
+_parse_time = datetime.fromisoformat
 
 
 def _sender(dry_run: bool = False, seed: bool = False):
@@ -85,7 +91,7 @@ def _deliver(send, adapter, alerts, target_label) -> bool:
 
 
 def run_site(adapter, all_state: dict, dry_run: bool = False,
-             seed: bool = False) -> int:
+             seed: bool = False, report: dict | None = None) -> int:
     """Check one site. Returns 0 if healthy, 1 if something looks wrong.
 
     Mutates all_state in place; the caller owns saving it. On an unhealthy
@@ -95,6 +101,9 @@ def run_site(adapter, all_state: dict, dry_run: bool = False,
     seed=True records what is in stock right now without pushing anything —
     use it once on a fresh state file so the first real run doesn't announce
     the entire catalogue.
+
+    report, if given, is filled with this site's counts once the run gets far
+    enough to have them; it stays empty when the site alarmed early.
     """
     send = _sender(dry_run, seed)
     label = adapter.label
@@ -130,10 +139,19 @@ def run_site(adapter, all_state: dict, dry_run: bool = False,
             seen.add(item.url)
 
             if item.sizes is None:
-                # Leave this product's saved state untouched so a temporary
-                # failure can't look like a restock next time.
+                # Leave this product's sizes untouched so a temporary failure
+                # can't look like a restock next time.
                 failed += 1
                 print(f"[SKIP] {item.name} — could not read, keeping previous state")
+                # ...but remember when the trouble started, so a page that
+                # never recovers is eventually named instead of skipped in
+                # silence forever. Written once and left alone, so a product
+                # that stays broken doesn't churn the state file daily; a
+                # never-read product gets an entry with no sizes, which the
+                # engine still treats as never seen. A successful read below
+                # rebuilds the entry and drops the marker.
+                entry = state.setdefault(item.url, {"name": item.name})
+                entry.setdefault("unreadable_since", stamp)
                 continue
 
             checked += 1
@@ -205,6 +223,31 @@ def run_site(adapter, all_state: dict, dry_run: bool = False,
         return 1
 
     rc = 0
+
+    # Products still on the site that have been unreadable for days. Each run
+    # alone looked healthy, so without this the garment drops out of the
+    # watch with nothing to show for it. The state is right as it stands —
+    # sizes untouched, marker kept — so this reports without abandoning it.
+    cutoff = now - timedelta(days=UNREADABLE_ALARM_DAYS)
+    stuck = []
+    for url in seen:
+        since = (state.get(url) or {}).get("unreadable_since")
+        if not since:
+            continue
+        try:
+            if _parse_time(since) <= cutoff:
+                stuck.append(state[url].get("name") or url)
+        except (TypeError, ValueError):
+            stuck.append(state[url].get("name") or url)
+    if stuck:
+        names = "\n".join(f"• {n}" for n in sorted(stuck)[:10])
+        more = f"\n…and {len(stuck) - 10} more" if len(stuck) > 10 else ""
+        send(f"⚠️ Zaiko: {label} can't read {len(stuck)} product(s)",
+             f"Unreadable for {UNREADABLE_ALARM_DAYS}+ days, so not being "
+             f"watched:\n{names}{more}\nThe page probably changed shape. "
+             "Check the GitHub Actions logs.")
+        rc = 1
+
     if out_of_time:
         # Alerts already found are real and were delivered, so keep them —
         # but the catalogue was only partly walked, so don't prune, and don't
@@ -222,7 +265,34 @@ def run_site(adapter, all_state: dict, dry_run: bool = False,
 
     print(f"[DONE] {label}: {checked} read, {failed} failed, "
           f"{len(alerts)} alert(s).")
+    if report is not None:
+        report.update(checked=checked, failed=failed, alerts=len(alerts))
     return rc
+
+
+def _heartbeat_due(now: datetime) -> bool:
+    local = now + timedelta(hours=HEARTBEAT_UTC_OFFSET_HOURS)
+    return local.weekday() == HEARTBEAT_WEEKDAY
+
+
+def _heartbeat(send, results) -> bool:
+    """The weekly check-in. True if Pushover accepted it.
+
+    results is [(adapter, rc, report)]. Counts are the point: "17 read" is
+    what tells you the shop was actually looked at, which a bare "ok" can't.
+    """
+    lines = []
+    for adapter, rc, report in results:
+        if not report:
+            lines.append(f"{adapter.label}: ⚠️ failed this run (see the alarm)")
+            continue
+        line = (f"{adapter.label}: {report['checked']} read, "
+                f"{report['failed']} unreadable, {report['alerts']} alert(s)")
+        lines.append(line + (" ⚠️" if rc else ""))
+    body = ("\n".join(lines) + "\n\nSilence the rest of the week means nothing "
+            "new in your size. No check-in next Sunday means the monitor itself "
+            "has stopped: look at the Actions tab.")
+    return send("Zaiko: weekly check-in", body, priority=-1)
 
 
 def run(site_keys: list[str] | None = None, dry_run: bool = False,
@@ -253,18 +323,33 @@ def run(site_keys: list[str] | None = None, dry_run: bool = False,
         print("[SEED] Recording current stock. No notifications will be sent.")
 
     worst = 0
+    results = []
     try:
         for adapter in adapters:
             before = copy.deepcopy(state.get(adapter.key, {}))
+            report: dict = {}
             try:
-                rc = run_site(adapter, state, dry_run=dry_run, seed=seed)
+                rc = run_site(adapter, state, dry_run=dry_run, seed=seed,
+                              report=report)
             except Exception as e:                    # one bad site must not
                 rc = 1                                # take the others down
                 state[adapter.key] = before
+                report.clear()
                 print(f"[ERROR] {adapter.label} raised {type(e).__name__}: {e}")
                 send(f"⚠️ Zaiko: {adapter.label} crashed",
                      f"{type(e).__name__}: {e}\nCheck the GitHub Actions logs.")
             worst = max(worst, rc)
+            results.append((adapter, rc, report))
+
+        # Not on seed runs (they are meant to be silent) and not on --site
+        # runs, which are someone poking at one shop by hand.
+        if (not seed and not site_keys
+                and _heartbeat_due(datetime.now(timezone.utc))):
+            if not _heartbeat(send, results):
+                # The check-in didn't arrive, so neither would an alert. Fail
+                # the run so the Actions tab and its email say so.
+                print("[ERROR] weekly check-in was not delivered.")
+                worst = 1
     finally:
         if dry_run:
             print("\n[DRY RUN] state not written.")

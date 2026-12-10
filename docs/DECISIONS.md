@@ -138,3 +138,47 @@ dangerous failure is not the one that returns nothing, it is the one that
 returns something plausible.** `[]` for unknown, the colour where the size
 should be, and `"None"` for a null are all the same mistake — a confident
 answer the adapter had no right to give.
+
+## December 2026: COMOLI only, an alarm for stuck pages, and a check-in
+
+James reported no COMOLI alerts "in a while" and asked for Graphpaper and the
+other non-COMOLI brands to go. Graphpaper and KENT were removed; Neighbour
+stays, since it only watches COMOLI. The adapter layer and
+`ShopifyCollectionAdapter` stay for future brands.
+
+**What the diagnosis found.** Every scheduled run since October was green, and
+the 9 December log read 17 comoli.jp products and 59 at Neighbour with zero
+failures. The last comoli.jp alert was 4 September (Surplus L/S T-shirt, size
+4); Neighbour's last was 5 November (two items in size 4), and Pushover
+accepted it. In state history, no comoli.jp product gained a 4 or 5 after
+September, and the winter arrivals were first recorded with size 4 already
+absent. So the monitor was not broken in any way the logs or state can show.
+Most likely the drops sold out in size 4 before a once-a-day run saw them.
+Runs also fire between 2 and 14 hours after the 00:05 JST schedule.
+
+The logs did show something unexplained: several products list sizes 1 and 3
+with 2 neither in stock nor sold out. That could be the shop or the parser.
+One way the parser could drop a size like that was found and fixed (the
+full-width digit trap in `ADDING_A_BRAND.md`). Whether that is what happens on
+the live pages was **not verified**, because the sandbox can't reach comoli.jp.
+
+**The real gap was that the question couldn't be answered.** Nothing in the
+monitor could tell "a quiet autumn" from "silently not working". Two changes
+close it:
+
+- **A product unreadable for `UNREADABLE_ALARM_DAYS` is named in an alarm.**
+  Below `MAX_FAILURE_RATIO` a broken page used to be skipped every day while
+  the run reported healthy. That garment had stopped being watched, and the
+  only trace was a `[SKIP]` line. A one-time `unreadable_since` marker holds
+  the date; it never churns, so an unchanged run is still byte-identical.
+- **A weekly check-in.** This reverses the "No heartbeat" known gap in
+  `ROADMAP.md`. One quiet push a week was judged a fair cost for silence that
+  can be trusted, and it covers the failures no alarm can send: Actions not
+  running and Pushover not delivering. It reads nothing from the shops, so it
+  costs them nothing.
+
+One test had passed for the wrong reason while it was being written, the
+pattern this repo keeps meeting. "No check-in on a seed run" counted pushes,
+but seed mode's sender only prints, so it could not fail. Mutation testing
+caught it, and it now checks what was printed.
+

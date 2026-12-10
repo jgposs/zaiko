@@ -1,10 +1,9 @@
 """Shopify storefronts that expose a collection's `products.json`.
 
-The shared half of what used to live in `graphpaper.py`. A Shopify shop hands
-back every variant with an `available` boolean, so there is no HTML to parse
-and no per-product request — the whole collection arrives in one or two calls.
-Two of the three sites watched here turned out to be Shopify, which is why
-this is a base class rather than a copy.
+A Shopify shop hands back every variant with an `available` boolean, so there
+is no HTML to parse and no per-product request — the whole collection arrives
+in one or two calls. Only Neighbour uses it today, but it stays a base class:
+most small labels run on Shopify, so it is the first thing a new brand reuses.
 
 A subclass supplies identity (`key`, `label`, `base_url`, `listing_url`,
 `target_sizes`) and nothing else, unless the store's product pages don't sit

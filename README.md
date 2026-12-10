@@ -101,9 +101,7 @@ zaiko/
     base.py             the SiteAdapter contract
     shopify.py          shared reader for Shopify collection feeds
     comoli.py           COMOLI — scrapes comoli.jp/mailorder
-    graphpaper.py       Graphpaper — Shopify feed
     neighbour.py        COMOLI at Neighbour — Shopify feed
-    kent.py             KENT — one product, one colour
 tests/
   test_parser.py        parsing and message handling, offline
   test_e2e.py           full runs with the network stubbed out
@@ -114,9 +112,11 @@ tests/
 | key | brand | sizes | how it reads stock |
 |---|---|---|---|
 | `comoli` | COMOLI | 4, 5 | scrapes the mail order listing, then each product page |
-| `graphpaper` | Graphpaper | 2, 2-INT | reads the Shopify `products.json` feed for the mens-global collection |
 | `neighbour-comoli` | COMOLI, at the Neighbour store | 4, 5 | reads the Shopify `products.json` feed for the comoli-mens collection |
-| `kent` | KENT | M | reads the Shopify `products.json` feed, and watches one product in one colour |
+
+Only COMOLI is watched today. Graphpaper and KENT were watched until December
+2026; their adapters are in git history (`zaiko/sites/graphpaper.py`,
+`zaiko/sites/kent.py`) if either comes back.
 
 A brand can appear twice. COMOLI's own mailorder and a stockist that carries
 it are separate sites with separate state: the same garment in two shops is
@@ -173,7 +173,7 @@ Then register it in `zaiko/sites/__init__.py`:
 ```python
 from .yourbrand import YourBrand
 
-ADAPTERS = {a.key: a for a in (Comoli(), Graphpaper(), Neighbour(), YourBrand())}
+ADAPTERS = {a.key: a for a in (Comoli(), Neighbour(), YourBrand())}
 ```
 
 ## Failure behaviour
@@ -193,6 +193,8 @@ What that looks like in practice:
   interstitial, a redesign. That product keeps its previous state. "Couldn't
   read it" is never recorded as "sold out", so there's no fake restock the day
   it recovers.
+- **A page stays unreadable for three days.** One bad day is a blip; three is a
+  garment that has quietly stopped being watched. You get an alarm naming it.
 - **Most products fail in one run.** Rate limiting and half-broken redesigns
   look like this, and reporting on the handful that still parsed would be
   worse than useless. You get an alarm instead.
@@ -213,6 +215,12 @@ What that looks like in practice:
   into one "held back" message with the detail in the Actions log. Hundreds of
   alerts at once means something upstream broke, not that hundreds of coats
   appeared overnight.
+
+**And once a week, a check-in.** The Sunday run (Japan time) sends a quiet,
+low-priority push saying how many products each shop read. Nothing in the
+list above can report that Actions stopped running or that Pushover stopped
+delivering — from the inside those look exactly like a quiet week. A missing
+check-in is the alarm for them.
 
 Products that disappear from a site are forgotten after 60 days, so the state
 file doesn't grow forever and a genuinely new listing of the same URL later on

@@ -13,9 +13,7 @@ run.py                  CLI: --site, --dry-run, --seed, --list
               base.py         the SiteAdapter contract
               shopify.py      shared reader for Shopify collection feeds
               comoli.py       COMOLI      — scrapes HTML
-              graphpaper.py   Graphpaper  — Shopify feed
               neighbour.py    COMOLI at Neighbour — Shopify feed
-              kent.py         KENT — one product, one colour
 ```
 
 ## The one invariant
@@ -103,6 +101,14 @@ unchanged run.** The answer must be "nothing". There is a test for this
 works because the test advances a fake clock; written naively it passes for the
 wrong reason, since two back-to-back runs land in the same second.
 
+One field appears only on a product that is going wrong: `unreadable_since`,
+the first run at which a still-listed product could not be read. It is written
+once and left alone while the page stays broken, and disappears the first time
+the product reads again, so it adds nothing to the diff of an unchanged run.
+A product that has never been read successfully gets an entry holding only
+its name and this marker; with no `sizes`, the engine still treats it as never
+seen, so it is announced as new once it becomes readable.
+
 Products unseen for `STATE_TTL_DAYS` are forgotten, so the file doesn't grow
 forever and a re-listed product counts as new rather than being compared with
 year-old data.
@@ -118,7 +124,12 @@ likely to be written quickly and wrongly:
 - **change detection, alerting, chunking, delivery, state, pruning** — all
   engine.
 - **the alarms** — unreachable, unrecognised shape, >`MAX_FAILURE_RATIO`
-  unreadable, out of time budget, delivery failure, unreadable state file.
+  unreadable, a product unreadable for `UNREADABLE_ALARM_DAYS`, out of time
+  budget, delivery failure, unreadable state file.
+- **the weekly check-in** — a low-priority push from the Sunday (JST) run with
+  each site's counts. The alarms cover everything the code can see going
+  wrong; the check-in covers the code not running at all, or its pushes not
+  arriving, which no alarm can report.
 
 An adapter's whole job is `collect()`: yield a `Stock` per product, raise
 `SiteUnavailable` or `SiteLooksBroken` rather than yielding nothing.
@@ -132,6 +143,6 @@ An adapter's whole job is `collect()`: yield a `Stock` per product, raise
   `python3 run.py` on the Mac with nothing installed is what makes the thing
   debuggable when CI is unavailable. CI tests 3.9 and 3.12.
 - **Small independent brands.** The daily schedule, the request delays, and
-  reading Graphpaper's public JSON endpoint rather than scraping are deliberate
+  reading Shopify shops' public JSON endpoint rather than scraping are deliberate
   and documented in the README's "note on use". Don't raise the frequency
   casually.

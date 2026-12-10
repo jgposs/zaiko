@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 import time
+import unicodedata
 from dataclasses import dataclass
 from typing import Iterator
 from urllib.parse import urlsplit
@@ -121,7 +122,13 @@ class Comoli(SiteAdapter):
                 continue
             for node in p.find_all(string=True):
                 bucket = sold_out if _inside_strikethrough(node, p) else in_stock
-                for token in TOKEN_SPLIT_RE.split(node.strip()):
+                # A full-width "４" (easy to type on a Japanese keyboard)
+                # passes SIZE_ROW_RE, whose \d is Unicode-aware, and then
+                # fails SIZE_TOKEN_RE's ASCII [0-6] — so the size used to be
+                # dropped with no trace: not in stock, not sold out, just
+                # absent. NFKC folds it to "4" first.
+                text = unicodedata.normalize("NFKC", node).strip()
+                for token in TOKEN_SPLIT_RE.split(text):
                     if SIZE_TOKEN_RE.match(token):
                         bucket.append(token)
 
