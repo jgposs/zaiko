@@ -8,9 +8,8 @@ from zaiko.notify import chunk_alerts
 from zaiko.sites import ADAPTERS, resolve
 from zaiko.sites.base import normalize_size
 from zaiko.sites.comoli import Comoli
-from zaiko.sites.graphpaper import Graphpaper
-from zaiko.sites.kent import Kent
 from zaiko.sites.neighbour import Neighbour
+from zaiko.sites.shopify import ShopifyCollectionAdapter
 
 comoli = Comoli()
 sizes = comoli.parse_available_sizes
@@ -109,14 +108,38 @@ check("COLOR inside a word is not a split point",
 check("name without COLOR is untouched",
       comoli.display_name("WOOL COAT"), "WOOL COAT")
 
+# ── 9b. Full-width digits ───────────────────────────────────────────────
+# The row check accepts any Unicode digit, the token check only ASCII 0-6, so
+# a size typed as "４" used to vanish from both lists without a sound.
+fullwidth = """
+<p>１<span>/</span></p>
+<p>４<span>/</span></p>
+<p><span class="td_line-through">５</span></p>
+"""
+check("full-width sizes are read", comoli.parse_sizes(fullwidth), (["1", "4"], ["5"]))
+check("full-width and ASCII mix in one row",
+      sizes("<p>2 / ４ / 5</p>"), ["2", "4", "5"])
+
 # ── 10. Size normalisation ──────────────────────────────────────────────
 check("underscore folds to hyphen", normalize_size("2_INT"), "2-INT")
 check("case and padding folded", normalize_size("  2 int "), "2-INT")
 check("already-normal size unchanged", normalize_size("2"), "2")
 check("one-size left alone", normalize_size("O/S"), "O/S")
 
-# ── 11. Graphpaper: Shopify variant reading ─────────────────────────────
-gp = Graphpaper()
+# ── 11. Shopify base: variant reading ───────────────────────────────────
+# These used to run against the Graphpaper adapter. With Graphpaper gone the
+# shared reader still needs a store with no market prefix and a multi-option
+# feed to prove itself on, so a stand-in subclass plays that part: every
+# future Shopify brand inherits exactly this code.
+class PlainShop(ShopifyCollectionAdapter):
+    key = "plain"
+    label = "PLAIN"
+    base_url = "https://shop.example"
+    listing_url = "https://shop.example/collections/all"
+    target_sizes = ("2", "2_INT")
+
+
+gp = PlainShop()
 
 prod = {
     "handle": "gm263-50480", "title": "Wool Ripstop Shirt Jacket",
@@ -132,12 +155,12 @@ prod = {
     ],
 }
 st = gp._stock_for(prod)
-check("graphpaper: size live in one colour counts", st.sizes, ["1", "2"])
-check("graphpaper builds the product URL", st.url,
-      "https://eng.graphpaper-tokyo.com/products/gm263-50480")
-check("graphpaper uses the product title", st.name, "Wool Ripstop Shirt Jacket")
+check("shopify: size live in one colour counts", st.sizes, ["1", "2"])
+check("shopify builds the product URL", st.url,
+      "https://shop.example/products/gm263-50480")
+check("shopify uses the product title", st.name, "Wool Ripstop Shirt Jacket")
 
-check("graphpaper finds Size at position 1",
+check("shopify finds Size at position 1",
       gp._stock_for(dict(prod,
           options=[{"name": "Size", "position": 1}, {"name": "Color", "position": 2}],
           variants=[{"option1": "2_INT", "option2": "NAVY", "available": True}])).sizes,
@@ -145,35 +168,35 @@ check("graphpaper finds Size at position 1",
 
 # A renamed size option used to make the COLOUR the size — which matches no
 # target, so the brand would go silent forever with no alarm.
-check("graphpaper handles a localised Size option name",
+check("shopify handles a localised Size option name",
       gp._stock_for(dict(prod,
           options=[{"name": "サイズ", "position": 1}, {"name": "Color", "position": 2}],
           variants=[{"option1": "2_INT", "option2": "NAVY", "available": True}])).sizes,
       ["2_INT"])
-check("graphpaper tolerates a string position",
+check("shopify tolerates a string position",
       gp._stock_for(dict(prod,
           options=[{"name": "Size", "position": "1"}],
           variants=[{"option1": "2", "available": True}])).sizes,
       ["2"])
 
-check("graphpaper all-sold-out is empty, not unknown",
+check("shopify all-sold-out is empty, not unknown",
       gp._stock_for(dict(prod, variants=[
           {"option1": "ASH", "option2": "2", "available": False}])).sizes, [])
 
 # No identifiable size option is 'unknown', never 'sold out in every size'.
-check("graphpaper: unidentifiable size option reports unknown",
+check("shopify: unidentifiable size option reports unknown",
       gp._stock_for({"handle": "sock", "title": "SOCKS",
                      "options": [{"name": "Color", "position": 1}],
                      "variants": [{"option1": "BLACK", "available": True}]}).sizes,
       None)
-check("graphpaper: missing variants key reports unknown",
+check("shopify: missing variants key reports unknown",
       gp._stock_for({"handle": "x", "title": "X",
                      "options": [{"name": "Size", "position": 1}]}).sizes, None)
-check("graphpaper: missing handle reports unknown",
+check("shopify: missing handle reports unknown",
       gp._stock_for({"title": "X", "options": [{"name": "Size", "position": 1}],
                      "variants": []}).sizes, None)
 
-check("graphpaper targets normalise", gp.normalized_targets, ("2", "2-INT"))
+check("shopify targets normalise", gp.normalized_targets, ("2", "2-INT"))
 
 # ── 11b. Neighbour: the same reader, a market-prefixed store ────────────
 nb = Neighbour()
@@ -200,11 +223,11 @@ check("neighbour uses the product title", st.name, "Comoli Shirt Black")
 check("neighbour keeps the market prefix in product URLs", st.url,
       "https://www.shopneighbour.com/en-us/products/"
       "comoli-mens-comoli-shirt-black-aw26")
-check("graphpaper still uses the un-prefixed default",
+check("a store without a prefix still uses the default",
       gp._stock_for({"handle": "coat-b", "title": "COAT",
                      "options": [{"name": "Size", "position": 1}],
                      "variants": [{"option1": "2", "available": True}]}).url,
-      "https://eng.graphpaper-tokyo.com/products/coat-b")
+      "https://shop.example/products/coat-b")
 
 check("neighbour watches 4 and 5", nb.normalized_targets, ("4", "5"))
 check("neighbour has its own state key, not comoli's", nb.key != "comoli", True)
@@ -271,80 +294,12 @@ check("no available variants is still sold out, not unknown",
       nb._stock_for(dict(promised_at_2, variants=[
           {"option1": "x", "option2": "4", "available": False}])).sizes,
       [])
-check("graphpaper reads unchanged through the same path",
+check("shopify reads unchanged through the same path",
       gp._stock_for({"handle": "coat", "title": "COAT",
                      "options": [{"name": "Size", "position": 2}],
                      "variants": [{"option1": "NAVY", "option2": "2_INT",
                                    "available": True}]}).sizes,
       ["2_INT"])
-
-# ── 11d. KENT: colour is half the identity ──────────────────────────────
-kent = Kent()
-K_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL"]
-K_COLS = ["Cloud", "Charcoal Black", "Heather Gray", "Sand (Undyed)"]
-K_AVAIL = {("XS", "Charcoal Black"), ("S", "Sand (Undyed)"), ("L", "Sand (Undyed)"),
-           ("XL", "Sand (Undyed)"), ("2XL", "Cloud"), ("2XL", "Heather Gray"),
-           ("2XL", "Sand (Undyed)"), ("3XL", "Heather Gray"), ("3XL", "Sand (Undyed)")}
-
-
-def kent_product(available=K_AVAIL, **over):
-    """The live shape as of August 2026: Size at 1, Color at 2, 28 variants."""
-    p = {"handle": "mens-organic-cotton-classic-boxer",
-         "title": "Breather Boxer",
-         "options": [{"name": "Size", "position": 1, "values": K_SIZES},
-                     {"name": "Color", "position": 2, "values": K_COLS}],
-         "variants": [{"option1": s, "option2": c, "option3": None,
-                       "available": (s, c) in available}
-                      for s in K_SIZES for c in K_COLS]}
-    p.update(over)
-    return p
-
-
-def kent_sizes(product):
-    got = list(kent._stocks_for(product))
-    return got[0].sizes if len(got) == 1 else got
-
-
-check("kent watches one colour of one product",
-      len(list(kent._stocks_for(kent_product()))), 1)
-check("kent reads only the watched colour's stock", kent_sizes(kent_product()), ["XS"])
-check("a product kent doesn't watch yields nothing",
-      list(kent._stocks_for(kent_product(handle="womens-something"))), [])
-check("kent's state key is per colour",
-      list(kent._stocks_for(kent_product()))[0].url,
-      "https://www.wearkent.com/products/"
-      "mens-organic-cotton-classic-boxer#Charcoal-Black")
-
-# The restock being waited for.
-check("M in the watched colour is reported",
-      sorted(kent_sizes(kent_product(K_AVAIL | {("M", "Charcoal Black")}))),
-      ["M", "XS"])
-
-# The failure this adapter exists to prevent: reading sizes across colours
-# would report M here, alert on a colour that wasn't wanted, and then record M
-# as in stock — so the real Charcoal Black restock would have nothing to
-# announce and would pass in silence.
-check("M in another colour is not the watched colour's stock",
-      kent_sizes(kent_product(K_AVAIL | {("M", "Sand (Undyed)")})), ["XS"])
-
-# Sold out vs unreadable, again.
-check("watched colour sold out in every size is [], not unknown",
-      kent_sizes(kent_product(available=set())), [])
-check("a renamed or dropped colour is unknown, not sold out",
-      kent_sizes(kent_product(options=[
-          {"name": "Size", "position": 1, "values": K_SIZES},
-          {"name": "Color", "position": 2, "values": ["Cloud", "Black"]}])),
-      None)
-check("no identifiable colour option is unknown",
-      kent_sizes(kent_product(options=[
-          {"name": "Size", "position": 1, "values": K_SIZES}])),
-      None)
-check("a null size on an available variant of that colour is unknown",
-      kent_sizes(kent_product(available={("M", "Charcoal Black")}, variants=[
-          {"option1": None, "option2": "Charcoal Black", "available": True}])),
-      None)
-check("kent is registered", "kent" in ADAPTERS, True)
-check("kent watches M", kent.normalized_targets, ("M",))
 
 # ── 12. Pushover chunking ───────────────────────────────────────────────
 many = [(f"🔔 Item number {i} — size 4\nhttps://www.comoli.jp/mailorder/item_{i}",
@@ -374,14 +329,15 @@ check("oversized line keeps its URL intact",
       body.endswith("https://www.comoli.jp/mailorder/item_x"), True)
 
 # ── 13. Adapter registry ────────────────────────────────────────────────
-check("comoli is registered", "comoli" in ADAPTERS, True)
-check("graphpaper is registered", "graphpaper" in ADAPTERS, True)
-check("neighbour is registered", "neighbour-comoli" in ADAPTERS, True)
+# Only COMOLI is watched, at its own store and at Neighbour. A brand that
+# comes back by accident would start pushing again with nobody expecting it.
+check("exactly the two COMOLI shops are registered",
+      sorted(ADAPTERS), ["comoli", "neighbour-comoli"])
 check("the two COMOLI shops are separate sites",
       len({ADAPTERS["comoli"].key, ADAPTERS["neighbour-comoli"].key}), 2)
 check("resolve() with no args returns every site", len(resolve()), len(ADAPTERS))
 check("resolve() honours an explicit key",
-      [a.key for a in resolve(["graphpaper"])], ["graphpaper"])
+      [a.key for a in resolve(["neighbour-comoli"])], ["neighbour-comoli"])
 try:
     resolve(["nope"])
     check("unknown site key is rejected", False, True)

@@ -2,7 +2,7 @@
 
 An adapter's one required job is `collect`: hand back what is in stock right
 now, product by product. How it gets there is its own business — COMOLI walks
-a listing page and fetches each product, Graphpaper reads a Shopify JSON feed
+a listing page and fetches each product, Neighbour reads a Shopify JSON feed
 in a couple of requests. The engine doesn't care.
 
 Everything else — normalising sizes, remembering last run, deciding what counts

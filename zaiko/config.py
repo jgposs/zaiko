@@ -43,3 +43,21 @@ STATE_TTL_DAYS = 60
 # A run where most products failed to load is not a healthy run, even if a
 # few came back fine. Alarm above this share.
 MAX_FAILURE_RATIO = 0.5
+
+# A product that is still listed but has been unreadable for this long is
+# alarmed on by name. Below MAX_FAILURE_RATIO one unreadable product is
+# skipped quietly, which is right for a blip and wrong for a page that stays
+# broken: that garment is simply no longer watched, and the only sign was a
+# [SKIP] line in a log nobody reads. Days, not runs, because GitHub drops
+# scheduled runs and the count should not depend on how many fired.
+UNREADABLE_ALARM_DAYS = 3
+
+# Once a week the run sends a quiet "still alive" push with what each shop
+# read. Without it, silence is the only output of a healthy week, and also of
+# a week where Actions stopped running or Pushover stopped delivering: the
+# two looked identical for six days once. A missing check-in is the alarm for
+# the failures the monitor can't report itself. Sunday in Japan, because the
+# schedule is set in JST; runs often fire hours late, which still lands on
+# the same day.
+HEARTBEAT_WEEKDAY = 6           # Monday is 0
+HEARTBEAT_UTC_OFFSET_HOURS = 9  # JST, no DST

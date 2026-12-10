@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from .base import SiteAdapter
 from .comoli import Comoli
-from .graphpaper import Graphpaper
-from .kent import Kent
 from .neighbour import Neighbour
 
 ADAPTERS: dict[str, SiteAdapter] = {
-    a.key: a for a in (Comoli(), Graphpaper(), Kent(), Neighbour())
+    # COMOLI only, at two shops. Graphpaper and KENT were removed in December
+    # 2026; their adapters are in git history if a brand like them comes back.
+    a.key: a for a in (Comoli(), Neighbour())
 }
 
 

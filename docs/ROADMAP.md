@@ -11,7 +11,8 @@ writing any HTML parsing (see `docs/ADDING_A_BRAND.md`).
 Worth thinking through as the roster grows:
 
 - **Per-brand target sizes** already work. Sizing varies more than expected —
-  Graphpaper alone runs 1–3 for garments and 7.5–11 for shoes.
+  Graphpaper (watched until December 2026) ran 1–3 for garments and 7.5–11
+  for shoes.
 - **Runtime** is per-site budgeted, so a slow brand can't starve the others, but
   the workflow's overall timeout will eventually need raising.
 - **A watchlist** — alerting on everything in your size stops scaling somewhere
@@ -57,9 +58,10 @@ Deliberately last. The things that would need to change:
 
 Deliberately not done, with reasons:
 
-- **No heartbeat.** Nothing proves the monitor is alive on a quiet day beyond
-  looking at the Actions tab. A weekly "still watching" push would close the
-  last silence-ambiguity, at the cost of noise.
+- **Once a day can be too slow for COMOLI.** Winter 2026 arrivals were first
+  seen with size 4 already gone. Checking more often is the obvious fix and
+  the one the README asks forks not to make; if it is ever done here, a short
+  burst around a known drop time is better than a higher daily rate.
 - **Size namespaces don't exist.** Sizes are compared as strings, so two scales
   within one brand could theoretically collide. Not a live problem.
 - **No desktop notification.** Considered; Pushover's own desktop client is the
