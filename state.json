@@ -190,6 +190,14 @@
       "name": "CASHMERE SILK STOLE (CHARCOAL)",
       "sizes": []
     },
+    "https://coverchord.com/en/products/vcl-a4503?variant=45835747918015": {
+      "changed_at": "2026-12-11T07:33:56+00:00",
+      "last_seen": "2026-12-11T07:33:56+00:00",
+      "name": "FOAM NECK WARMER (BLACK)",
+      "sizes": [
+        "ONE-SIZE"
+      ]
+    },
     "https://coverchord.com/en/products/vcl-bg4501?variant=45835747819711": {
       "changed_at": "2026-12-10T05:38:11+00:00",
       "last_seen": "2026-12-10T05:38:11+00:00",
@@ -500,6 +508,12 @@
       "name": "COTTON SILK REVERSIBLE JACKET (BROWN)",
       "sizes": []
     },
+    "https://coverchord.com/en/products/vcl-ju4501?variant=45835741397183": {
+      "changed_at": "2026-12-11T07:33:56+00:00",
+      "last_seen": "2026-12-11T07:33:56+00:00",
+      "name": "CASHMERE SHAWL COLLAR COAT (BLACK)",
+      "sizes": []
+    },
     "https://coverchord.com/en/products/vcl-ju4502?variant=45835741331647": {
       "changed_at": "2026-12-10T05:38:11+00:00",
       "last_seen": "2026-12-10T05:38:11+00:00",
@@ -548,6 +562,12 @@
       "name": "GARMENT DYED CASHMERE ZIP CARDIGAN (BLACK)",
       "sizes": []
     },
+    "https://coverchord.com/en/products/vcl-k4507?variant=45835741069503": {
+      "changed_at": "2026-12-11T07:33:56+00:00",
+      "last_seen": "2026-12-11T07:33:56+00:00",
+      "name": "CASHMERE WASHI MOTIF KNIT (BLACK)",
+      "sizes": []
+    },
     "https://coverchord.com/en/products/vcl-k4508?variant=45835741036735": {
       "changed_at": "2026-12-10T05:38:11+00:00",
       "last_seen": "2026-12-10T05:38:11+00:00",
@@ -564,6 +584,18 @@
       "changed_at": "2026-12-10T05:38:11+00:00",
       "last_seen": "2026-12-10T05:38:11+00:00",
       "name": "GARMENT DYED WOOL CREW NECK KNIT (BLACK)",
+      "sizes": []
+    },
+    "https://coverchord.com/en/products/vcl-k4512?variant=45835740840127": {
+      "changed_at": "2026-12-11T07:33:56+00:00",
+      "last_seen": "2026-12-11T07:33:56+00:00",
+      "name": "CASHMERE WASHI KNIT JACKET (BLACK)",
+      "sizes": []
+    },
+    "https://coverchord.com/en/products/vcl-k4513?variant=45835740807359": {
+      "changed_at": "2026-12-11T07:33:56+00:00",
+      "last_seen": "2026-12-11T07:33:56+00:00",
+      "name": "CASHMERE WASHI ZIP KNIT JACKET (BLACK)",
       "sizes": []
     },
     "https://coverchord.com/en/products/vcl-p4413?variant=44808955396287": {
@@ -783,12 +815,10 @@
       "sizes": []
     },
     "https://coverchord.com/en/products/vcl-t4402?variant=44808951988415": {
-      "changed_at": "2026-12-10T05:38:11+00:00",
+      "changed_at": "2026-12-11T07:33:56+00:00",
       "last_seen": "2026-12-10T05:38:11+00:00",
       "name": "COTTON JERSEY SLEEVELESS TOP (WHITE)",
-      "sizes": [
-        "3"
-      ]
+      "sizes": []
     },
     "https://coverchord.com/en/products/vcl-t4402?variant=44808952086719": {
       "changed_at": "2026-12-10T05:38:11+00:00",
@@ -879,12 +909,11 @@
       ]
     },
     "https://www.incu.com/products/black-denim-belted-pants-d01-03001-blk?variant=43661513228342": {
-      "changed_at": "2026-12-10T05:38:12+00:00",
+      "changed_at": "2026-12-11T07:33:56+00:00",
       "last_seen": "2026-12-10T05:38:12+00:00",
       "name": "Denim Belted Pants (BLACK)",
       "sizes": [
-        "1",
-        "4"
+        "1"
       ]
     },
     "https://www.incu.com/products/black-denim-belted-pants-e03-03002-blk?variant=45542660440118": {
@@ -934,11 +963,10 @@
       ]
     },
     "https://www.incu.com/products/comoli-shirt-d01-02001-wht-wht?variant=43661513293878": {
-      "changed_at": "2026-12-10T05:38:12+00:00",
+      "changed_at": "2026-12-11T07:33:56+00:00",
       "last_seen": "2026-12-10T05:38:12+00:00",
       "name": "Comoli Shirt (WHITE)",
       "sizes": [
-        "1",
         "4"
       ]
     },
@@ -1515,12 +1543,11 @@
       "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-moleskin-drawstring-pants-black": {
-      "changed_at": "2026-12-05T22:15:15+00:00",
+      "changed_at": "2026-12-11T07:33:55+00:00",
       "last_seen": "2026-12-05T22:15:15+00:00",
       "name": "Moleskin Drawstring Pants Black",
       "sizes": [
         "1",
-        "2",
         "3"
       ]
     },
@@ -1612,11 +1639,10 @@
       "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-wool-check-zip-shirt": {
-      "changed_at": "2026-11-05T21:26:20+00:00",
+      "changed_at": "2026-12-11T07:33:55+00:00",
       "last_seen": "2026-12-04T22:26:17+00:00",
       "name": "Wool Check Zip Shirt",
       "sizes": [
-        "2",
         "3"
       ]
     }
