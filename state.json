@@ -796,10 +796,12 @@
       "sizes": []
     },
     "https://coverchord.com/en/products/vcl-su4501?variant=45835736776895": {
-      "changed_at": "2026-12-10T05:38:11+00:00",
+      "changed_at": "2026-12-15T11:57:20+00:00",
       "last_seen": "2026-12-10T05:38:11+00:00",
       "name": "BLACK FORMAL SUIT",
-      "sizes": []
+      "sizes": [
+        "3"
+      ]
     },
     "https://coverchord.com/en/products/vcl-t4401?variant=44808952185023": {
       "changed_at": "2026-12-10T05:38:11+00:00",
@@ -1154,6 +1156,14 @@
       "changed_at": "2026-12-13T05:55:08+00:00",
       "last_seen": "2026-12-10T05:38:12+00:00",
       "name": "Cotton Flannel 6 Pockets Pant in Black",
+      "sizes": [
+        "3"
+      ]
+    },
+    "https://www.mohawkgeneralstore.com/products/comoli-cotton-flannel-zip-jacket?variant=67981705806006": {
+      "changed_at": "2026-12-15T11:57:21+00:00",
+      "last_seen": "2026-12-15T11:57:21+00:00",
+      "name": "Cotton Flannel Zip Jacket in Black",
       "sizes": [
         "3"
       ]
