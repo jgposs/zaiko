@@ -8,14 +8,6 @@
         "2"
       ]
     },
-    "https://www.comoli.jp/mailorder/cashmere_duffle_coat_a": {
-      "changed_at": "2026-08-26T03:16:28+00:00",
-      "last_seen": "2026-10-16T18:44:48+00:00",
-      "name": "CASHMERE DUFFLE COAT COLOR： BLACK",
-      "sizes": [
-        "2"
-      ]
-    },
     "https://www.comoli.jp/mailorder/cashmere_garment_dyed_turtle_neck_knit_e": {
       "changed_at": "2026-11-06T20:49:22+00:00",
       "last_seen": "2026-12-13T05:54:56+00:00",
@@ -992,12 +984,11 @@
       ]
     },
     "https://www.incu.com/products/cotton-jersey-long-sleeve-t-shirt-d01-05012w-wht?variant=45372323233846": {
-      "changed_at": "2026-12-10T05:38:12+00:00",
+      "changed_at": "2026-12-16T07:20:47+00:00",
       "last_seen": "2026-12-10T05:38:12+00:00",
       "name": "Cotton Jersey Long-Sleeve T-Shirt (WHITE)",
       "sizes": [
-        "4",
-        "5"
+        "4"
       ]
     },
     "https://www.incu.com/products/cotton-waffle-long-sleeve-t-shirt-d01-05041-blk?variant=44059528036406": {
@@ -1231,6 +1222,14 @@
       "changed_at": "2026-12-10T05:38:12+00:00",
       "last_seen": "2026-12-10T05:38:12+00:00",
       "name": "Shrunk Wool Zip Short Jacket in Black",
+      "sizes": [
+        "3"
+      ]
+    },
+    "https://www.mohawkgeneralstore.com/products/comoli-shrunk-wool-zip-short-jacket-brown?variant=68211744768182": {
+      "changed_at": "2026-12-16T07:20:46+00:00",
+      "last_seen": "2026-12-16T07:20:46+00:00",
+      "name": "Shrunk Wool Zip Short Jacket in Brown",
       "sizes": [
         "3"
       ]
