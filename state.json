@@ -175,7 +175,7 @@
     },
     "https://coverchord.com/en/products/vcl-a4503?variant=45835747918015": {
       "changed_at": "2026-12-11T07:33:56+00:00",
-      "last_seen": "2026-12-11T07:33:56+00:00",
+      "last_seen": "2026-12-18T19:40:11+00:00",
       "name": "FOAM NECK WARMER (BLACK)",
       "sizes": [
         "ONE-SIZE"
@@ -493,7 +493,7 @@
     },
     "https://coverchord.com/en/products/vcl-ju4501?variant=45835741397183": {
       "changed_at": "2026-12-11T07:33:56+00:00",
-      "last_seen": "2026-12-11T07:33:56+00:00",
+      "last_seen": "2026-12-18T19:40:11+00:00",
       "name": "CASHMERE SHAWL COLLAR COAT (BLACK)",
       "sizes": []
     },
@@ -547,7 +547,7 @@
     },
     "https://coverchord.com/en/products/vcl-k4507?variant=45835741069503": {
       "changed_at": "2026-12-11T07:33:56+00:00",
-      "last_seen": "2026-12-11T07:33:56+00:00",
+      "last_seen": "2026-12-18T19:40:11+00:00",
       "name": "CASHMERE WASHI MOTIF KNIT (BLACK)",
       "sizes": []
     },
@@ -571,13 +571,13 @@
     },
     "https://coverchord.com/en/products/vcl-k4512?variant=45835740840127": {
       "changed_at": "2026-12-11T07:33:56+00:00",
-      "last_seen": "2026-12-11T07:33:56+00:00",
+      "last_seen": "2026-12-18T19:40:11+00:00",
       "name": "CASHMERE WASHI KNIT JACKET (BLACK)",
       "sizes": []
     },
     "https://coverchord.com/en/products/vcl-k4513?variant=45835740807359": {
       "changed_at": "2026-12-11T07:33:56+00:00",
-      "last_seen": "2026-12-11T07:33:56+00:00",
+      "last_seen": "2026-12-18T19:40:11+00:00",
       "name": "CASHMERE WASHI ZIP KNIT JACKET (BLACK)",
       "sizes": []
     },
@@ -981,12 +981,11 @@
       ]
     },
     "https://www.incu.com/products/cotton-waffle-long-sleeve-t-shirt-d01-05041-blk?variant=44059528036406": {
-      "changed_at": "2026-12-10T05:38:12+00:00",
+      "changed_at": "2026-12-18T19:40:12+00:00",
       "last_seen": "2026-12-17T19:40:13+00:00",
       "name": "Cotton Waffle Long Sleeve T-Shirt (BLACK)",
       "sizes": [
-        "4",
-        "5"
+        "4"
       ]
     },
     "https://www.incu.com/products/cotton-waffle-long-sleeve-t-shirt-d01-05041w-wht?variant=44991448481846": {
@@ -1017,12 +1016,13 @@
       ]
     },
     "https://www.incu.com/products/oxford-zip-hoodie-d01-01024-blk?variant=44059528527926": {
-      "changed_at": "2026-12-10T05:38:12+00:00",
+      "changed_at": "2026-12-18T19:40:12+00:00",
       "last_seen": "2026-12-17T19:40:13+00:00",
       "name": "Oxford Zip Hoodie (BLACK)",
       "sizes": [
         "1",
-        "2"
+        "2",
+        "3"
       ]
     },
     "https://www.incu.com/products/post-work-twill-pants-e03-03009-blk?variant=45542660341814": {
@@ -1149,12 +1149,11 @@
       ]
     },
     "https://www.mohawkgeneralstore.com/products/comoli-cotton-nylon-military-blouson?variant=67702734454966": {
-      "changed_at": "2026-12-10T05:38:12+00:00",
+      "changed_at": "2026-12-18T19:40:12+00:00",
       "last_seen": "2026-12-17T19:40:12+00:00",
       "name": "Cotton Nylon Military Blouson in Black",
       "sizes": [
-        "2",
-        "3"
+        "2"
       ]
     },
     "https://www.mohawkgeneralstore.com/products/comoli-denim-belted-pant?variant=67702734848182": {
@@ -1232,12 +1231,11 @@
       ]
     },
     "https://www.mohawkgeneralstore.com/products/ten-c-x-comoli-reversible-track-jacket?variant=67831425990838": {
-      "changed_at": "2026-12-10T05:38:12+00:00",
+      "changed_at": "2026-12-18T19:40:12+00:00",
       "last_seen": "2026-12-17T19:40:12+00:00",
       "name": "Ten C x Comoli Reversible Track Jacket in Black",
       "sizes": [
-        "IT48",
-        "IT52"
+        "IT48"
       ]
     }
   },
