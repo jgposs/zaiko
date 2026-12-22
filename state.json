@@ -538,10 +538,12 @@
       "sizes": []
     },
     "https://coverchord.com/en/products/vcl-k4507?variant=45835741069503": {
-      "changed_at": "2026-12-11T07:33:56+00:00",
+      "changed_at": "2026-12-22T20:47:08+00:00",
       "last_seen": "2026-12-18T19:40:11+00:00",
       "name": "CASHMERE WASHI MOTIF KNIT (BLACK)",
-      "sizes": []
+      "sizes": [
+        "ONE-SIZE"
+      ]
     },
     "https://coverchord.com/en/products/vcl-k4508?variant=45835741036735": {
       "changed_at": "2026-12-10T05:38:11+00:00",
