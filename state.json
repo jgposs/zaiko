@@ -52,7 +52,7 @@
     },
     "https://www.comoli.jp/mailorder/cotton_mesh_ss_t-shirt_b": {
       "changed_at": "2026-08-26T03:16:20+00:00",
-      "last_seen": "2026-12-19T19:04:02+00:00",
+      "last_seen": "2026-12-26T19:22:11+00:00",
       "name": "COTTON MESH S/S T-SHIRT COLOR： BLACK / WHITE",
       "sizes": [
         "3"
@@ -122,7 +122,7 @@
     },
     "https://www.comoli.jp/mailorder/velour_track_pants_e": {
       "changed_at": "2026-12-04T22:26:04+00:00",
-      "last_seen": "2026-12-19T19:04:02+00:00",
+      "last_seen": "2026-12-26T19:22:11+00:00",
       "name": "VELOUR TRACK PANTS COLOR： CHARCOAL / BLACK",
       "sizes": [
         "1",
@@ -286,7 +286,7 @@
     "https://coverchord.com/en/products/vcl-f4501?variant=45835745558719": {
       "changed_at": "2026-12-25T20:29:39+00:00",
       "last_seen": "2026-12-25T20:29:39+00:00",
-      "name": "ベルベット シューズ (B)",
+      "name": "VELVET SHOES (B)",
       "sizes": [
         "UK-8",
         "UK-8.5",
@@ -296,7 +296,7 @@
     "https://coverchord.com/en/products/vcl-f4501?variant=45835745657023": {
       "changed_at": "2026-12-25T20:29:39+00:00",
       "last_seen": "2026-12-25T20:29:39+00:00",
-      "name": "ベルベット シューズ (A)",
+      "name": "VELVET SHOES (A)",
       "sizes": [
         "UK-8",
         "UK-8.5",
@@ -1251,7 +1251,7 @@
   "neighbour-comoli": {
     "https://www.shopneighbour.com/en-us/products/comoli-mens-black-denim-belted-pants-26": {
       "changed_at": "2026-12-02T13:02:29+00:00",
-      "last_seen": "2026-12-19T19:04:09+00:00",
+      "last_seen": "2026-12-26T19:22:21+00:00",
       "name": "Black Denim Belted Pants",
       "sizes": []
     },
@@ -1263,7 +1263,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-black-denim-work-jacket-26": {
       "changed_at": "2026-12-10T05:38:11+00:00",
-      "last_seen": "2026-12-19T19:04:09+00:00",
+      "last_seen": "2026-12-26T19:22:21+00:00",
       "name": "Black Denim Work Jacket",
       "sizes": [
         "1",
@@ -1284,7 +1284,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-calfskin-zip-short-jacket-black": {
       "changed_at": "2026-11-09T23:44:57+00:00",
-      "last_seen": "2026-12-19T19:04:09+00:00",
+      "last_seen": "2026-12-26T19:22:21+00:00",
       "name": "Calfskin Zip Short Jacket Black",
       "sizes": []
     },
@@ -1324,7 +1324,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-corduroy-comoli-shirt-black-26": {
       "changed_at": "2026-12-04T22:26:17+00:00",
-      "last_seen": "2026-12-19T19:04:09+00:00",
+      "last_seen": "2026-12-26T19:22:21+00:00",
       "name": "Corduroy Comoli Shirt Black",
       "sizes": []
     },
@@ -1336,7 +1336,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-corduroy-drawstring-pants-black-26": {
       "changed_at": "2026-11-07T19:21:19+00:00",
-      "last_seen": "2026-12-19T19:04:09+00:00",
+      "last_seen": "2026-12-26T19:22:21+00:00",
       "name": "Corduroy Drawstring Pants Black",
       "sizes": []
     },
@@ -1392,7 +1392,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-cotton-fleece-hoodie-black-26": {
       "changed_at": "2026-12-10T05:38:11+00:00",
-      "last_seen": "2026-12-19T19:04:09+00:00",
+      "last_seen": "2026-12-26T19:22:21+00:00",
       "name": "Cotton Fleece Hoodie Black",
       "sizes": [
         "2"
@@ -1405,11 +1405,10 @@
       "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-cotton-jersey-sleeveless-top-white-ss26": {
-      "changed_at": "2026-08-29T04:04:20+00:00",
+      "changed_at": "2026-12-26T19:22:21+00:00",
       "last_seen": "2026-12-24T20:33:57+00:00",
       "name": "Cotton Jersey Sleeveless Top White",
       "sizes": [
-        "3",
         "4"
       ]
     },
@@ -1427,7 +1426,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-cotton-nylon-zip-parka-black": {
       "changed_at": "2026-11-15T20:18:51+00:00",
-      "last_seen": "2026-12-19T19:04:09+00:00",
+      "last_seen": "2026-12-26T19:22:21+00:00",
       "name": "Cotton Nylon Zip Parka Black",
       "sizes": []
     },
@@ -1487,7 +1486,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-garment-dyed-m65-jacket-brown": {
       "changed_at": "2026-11-05T21:26:20+00:00",
-      "last_seen": "2026-12-19T19:04:09+00:00",
+      "last_seen": "2026-12-26T19:22:21+00:00",
       "name": "Garment-Dyed M65 Jacket Brown",
       "sizes": []
     },
@@ -1614,13 +1613,13 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-ten-c-field-jacket-black": {
       "changed_at": "2026-11-27T23:22:11+00:00",
-      "last_seen": "2026-12-19T19:04:09+00:00",
+      "last_seen": "2026-12-26T19:22:21+00:00",
       "name": "Ten C Field Jacket Black",
       "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-ten-c-reversible-jacket-black": {
       "changed_at": "2026-11-05T21:26:20+00:00",
-      "last_seen": "2026-12-19T19:04:09+00:00",
+      "last_seen": "2026-12-26T19:22:21+00:00",
       "name": "Ten C Reversible Jacket Black",
       "sizes": [
         "48",
@@ -1636,7 +1635,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-wool-check-zip-shirt": {
       "changed_at": "2026-12-11T07:33:55+00:00",
-      "last_seen": "2026-12-19T19:04:09+00:00",
+      "last_seen": "2026-12-26T19:22:21+00:00",
       "name": "Wool Check Zip Shirt",
       "sizes": [
         "3"
