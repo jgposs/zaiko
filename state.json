@@ -1018,11 +1018,11 @@
       ]
     },
     "https://www.incu.com/products/garment-dyed-cashmere-zip-cardigan-e03-06021-blk?variant=45542659522614": {
-      "changed_at": "2026-12-10T05:38:12+00:00",
+      "changed_at": "2026-12-29T21:47:50+00:00",
       "last_seen": "2026-12-24T20:33:58+00:00",
       "name": "Garment-Dyed Cashmere Zip Cardigan (BLACK)",
       "sizes": [
-        "3"
+        "1"
       ]
     },
     "https://www.incu.com/products/oxford-zip-hoodie-d01-01024-blk?variant=44059528527926": {
@@ -1082,18 +1082,20 @@
       ]
     },
     "https://www.incu.com/products/wool-check-zip-shirt-e03-02010-mul?variant=45542660407350": {
-      "changed_at": "2026-12-10T05:38:12+00:00",
+      "changed_at": "2026-12-29T21:47:50+00:00",
       "last_seen": "2026-12-24T20:33:58+00:00",
       "name": "Wool Check Zip Shirt",
       "sizes": [
-        "1"
+        "1",
+        "2"
       ]
     },
     "https://www.incu.com/products/wool-half-zip-knit-e03-06030-blk?variant=45542659031094": {
-      "changed_at": "2026-12-19T19:04:10+00:00",
+      "changed_at": "2026-12-29T21:47:50+00:00",
       "last_seen": "2026-12-24T20:33:58+00:00",
       "name": "Wool Half-Zip Knit (CHARCOAL)",
       "sizes": [
+        "1",
         "3"
       ]
     },
@@ -1510,10 +1512,12 @@
       "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-khadi-cotton-short-sleeve-open-collar-shirt-black": {
-      "changed_at": "2026-12-03T17:10:42+00:00",
+      "changed_at": "2026-12-29T21:47:48+00:00",
       "last_seen": "2026-12-24T20:33:57+00:00",
       "name": "Khadi Cotton Short Sleeve Open Collar Shirt Black",
-      "sizes": []
+      "sizes": [
+        "3"
+      ]
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-lamb-leather-canadian-coat-black": {
       "changed_at": "2026-12-10T05:38:11+00:00",
