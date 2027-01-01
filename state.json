@@ -169,7 +169,7 @@
     },
     "https://coverchord.com/en/products/vcl-a4503?variant=45835747918015": {
       "changed_at": "2026-12-25T20:29:39+00:00",
-      "last_seen": "2026-12-25T20:29:39+00:00",
+      "last_seen": "2027-01-01T21:39:35+00:00",
       "name": "FOAM NECK WARMER (BLACK)",
       "sizes": []
     },
@@ -285,7 +285,7 @@
     },
     "https://coverchord.com/en/products/vcl-f4501?variant=45835745558719": {
       "changed_at": "2026-12-25T20:29:39+00:00",
-      "last_seen": "2026-12-25T20:29:39+00:00",
+      "last_seen": "2027-01-01T21:39:35+00:00",
       "name": "VELVET SHOES (B)",
       "sizes": [
         "UK-8",
@@ -295,7 +295,7 @@
     },
     "https://coverchord.com/en/products/vcl-f4501?variant=45835745657023": {
       "changed_at": "2026-12-25T20:29:39+00:00",
-      "last_seen": "2026-12-25T20:29:39+00:00",
+      "last_seen": "2027-01-01T21:39:35+00:00",
       "name": "VELVET SHOES (A)",
       "sizes": [
         "UK-8",
@@ -503,7 +503,7 @@
     },
     "https://coverchord.com/en/products/vcl-ju4501?variant=45835741397183": {
       "changed_at": "2026-12-11T07:33:56+00:00",
-      "last_seen": "2026-12-25T20:29:39+00:00",
+      "last_seen": "2027-01-01T21:39:35+00:00",
       "name": "CASHMERE SHAWL COLLAR COAT (BLACK)",
       "sizes": []
     },
@@ -557,7 +557,7 @@
     },
     "https://coverchord.com/en/products/vcl-k4507?variant=45835741069503": {
       "changed_at": "2026-12-22T20:47:08+00:00",
-      "last_seen": "2026-12-25T20:29:39+00:00",
+      "last_seen": "2027-01-01T21:39:35+00:00",
       "name": "CASHMERE WASHI MOTIF KNIT (BLACK)",
       "sizes": [
         "ONE-SIZE"
@@ -583,13 +583,13 @@
     },
     "https://coverchord.com/en/products/vcl-k4512?variant=45835740840127": {
       "changed_at": "2026-12-11T07:33:56+00:00",
-      "last_seen": "2026-12-25T20:29:39+00:00",
+      "last_seen": "2027-01-01T21:39:35+00:00",
       "name": "CASHMERE WASHI KNIT JACKET (BLACK)",
       "sizes": []
     },
     "https://coverchord.com/en/products/vcl-k4513?variant=45835740807359": {
       "changed_at": "2026-12-11T07:33:56+00:00",
-      "last_seen": "2026-12-25T20:29:39+00:00",
+      "last_seen": "2027-01-01T21:39:35+00:00",
       "name": "CASHMERE WASHI ZIP KNIT JACKET (BLACK)",
       "sizes": []
     },
@@ -1249,11 +1249,10 @@
       ]
     },
     "https://www.mohawkgeneralstore.com/products/ten-c-x-comoli-reversible-track-jacket?variant=67831425990838": {
-      "changed_at": "2026-12-27T19:37:13+00:00",
+      "changed_at": "2027-01-01T21:39:35+00:00",
       "last_seen": "2026-12-31T21:19:01+00:00",
       "name": "Ten C x Comoli Reversible Track Jacket in Black",
       "sizes": [
-        "IT48",
         "IT52"
       ]
     }
