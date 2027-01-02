@@ -52,7 +52,7 @@
     },
     "https://www.comoli.jp/mailorder/cotton_mesh_ss_t-shirt_b": {
       "changed_at": "2026-08-26T03:16:20+00:00",
-      "last_seen": "2026-12-26T19:22:11+00:00",
+      "last_seen": "2027-01-02T19:56:34+00:00",
       "name": "COTTON MESH S/S T-SHIRT COLOR： BLACK / WHITE",
       "sizes": [
         "3"
@@ -122,7 +122,7 @@
     },
     "https://www.comoli.jp/mailorder/velour_track_pants_e": {
       "changed_at": "2026-12-04T22:26:04+00:00",
-      "last_seen": "2026-12-26T19:22:11+00:00",
+      "last_seen": "2027-01-02T19:56:34+00:00",
       "name": "VELOUR TRACK PANTS COLOR： CHARCOAL / BLACK",
       "sizes": [
         "1",
@@ -283,6 +283,26 @@
       "name": "COTTON DOUBLE FACE HALF ZIP (BLACK)",
       "sizes": []
     },
+    "https://coverchord.com/en/products/vcl-c4510?variant=45835746312383": {
+      "changed_at": "2027-01-02T19:56:44+00:00",
+      "last_seen": "2027-01-02T19:56:44+00:00",
+      "name": "グレー裏毛 パーカ (GRAY)",
+      "sizes": []
+    },
+    "https://coverchord.com/en/products/vcl-c4511?variant=45835746214079": {
+      "changed_at": "2027-01-02T19:56:44+00:00",
+      "last_seen": "2027-01-02T19:56:44+00:00",
+      "name": "グレー裏毛 クルーネック (GRAY)",
+      "sizes": [
+        "3"
+      ]
+    },
+    "https://coverchord.com/en/products/vcl-c4516?variant=45835745755327": {
+      "changed_at": "2027-01-02T19:56:44+00:00",
+      "last_seen": "2027-01-02T19:56:44+00:00",
+      "name": "コットン裏毛 ブラッシュドクルーネック (BLACK)",
+      "sizes": []
+    },
     "https://coverchord.com/en/products/vcl-f4501?variant=45835745558719": {
       "changed_at": "2026-12-25T20:29:39+00:00",
       "last_seen": "2027-01-01T21:39:35+00:00",
@@ -302,6 +322,12 @@
         "UK-8.5",
         "UK-9"
       ]
+    },
+    "https://coverchord.com/en/products/vcl-f4502?variant=45835745427647": {
+      "changed_at": "2027-01-02T19:56:44+00:00",
+      "last_seen": "2027-01-02T19:56:44+00:00",
+      "name": "CLARKS別注 TREK (BLACK)",
+      "sizes": []
     },
     "https://coverchord.com/en/products/vcl-h4501?variant=45835745394879": {
       "changed_at": "2026-12-10T05:38:11+00:00",
@@ -499,6 +525,20 @@
       "changed_at": "2026-12-10T05:38:11+00:00",
       "last_seen": "2026-12-31T21:19:00+00:00",
       "name": "COTTON SILK REVERSIBLE JACKET (BROWN)",
+      "sizes": []
+    },
+    "https://coverchord.com/en/products/vcl-j4532?variant=45835741626559": {
+      "changed_at": "2027-01-02T19:56:44+00:00",
+      "last_seen": "2027-01-02T19:56:44+00:00",
+      "name": "ペーパーレザー パデッドジャケット (BLACK)",
+      "sizes": [
+        "2"
+      ]
+    },
+    "https://coverchord.com/en/products/vcl-j4534?variant=45835741462719": {
+      "changed_at": "2027-01-02T19:56:44+00:00",
+      "last_seen": "2027-01-02T19:56:44+00:00",
+      "name": "コットン裏毛 ライナージャケット (BLACK)",
       "sizes": []
     },
     "https://coverchord.com/en/products/vcl-ju4501?variant=45835741397183": {
@@ -728,6 +768,18 @@
       "changed_at": "2026-12-10T05:38:11+00:00",
       "last_seen": "2026-12-31T21:19:00+00:00",
       "name": "CASHMERE DRAWSTRING PANTS (BLACK)",
+      "sizes": []
+    },
+    "https://coverchord.com/en/products/vcl-p4519?variant=45835738546367": {
+      "changed_at": "2027-01-02T19:56:44+00:00",
+      "last_seen": "2027-01-02T19:56:44+00:00",
+      "name": "グレー裏毛 パンツ (GRAY)",
+      "sizes": []
+    },
+    "https://coverchord.com/en/products/vcl-p4521?variant=45835738349759": {
+      "changed_at": "2027-01-02T19:56:44+00:00",
+      "last_seen": "2027-01-02T19:56:44+00:00",
+      "name": "コットン裏毛 ブラッシュドパンツ (BLACK)",
       "sizes": []
     },
     "https://coverchord.com/en/products/vcl-s4501?variant=45835737956543": {
@@ -1026,13 +1078,12 @@
       ]
     },
     "https://www.incu.com/products/oxford-zip-hoodie-d01-01024-blk?variant=44059528527926": {
-      "changed_at": "2026-12-18T19:40:12+00:00",
+      "changed_at": "2027-01-02T19:56:44+00:00",
       "last_seen": "2026-12-31T21:19:01+00:00",
       "name": "Oxford Zip Hoodie (BLACK)",
       "sizes": [
         "1",
-        "2",
-        "3"
+        "2"
       ]
     },
     "https://www.incu.com/products/post-work-twill-pants-e03-03009-blk?variant=45542660341814": {
@@ -1260,7 +1311,7 @@
   "neighbour-comoli": {
     "https://www.shopneighbour.com/en-us/products/comoli-mens-black-denim-belted-pants-26": {
       "changed_at": "2026-12-02T13:02:29+00:00",
-      "last_seen": "2026-12-26T19:22:21+00:00",
+      "last_seen": "2027-01-02T19:56:43+00:00",
       "name": "Black Denim Belted Pants",
       "sizes": []
     },
@@ -1272,7 +1323,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-black-denim-work-jacket-26": {
       "changed_at": "2026-12-10T05:38:11+00:00",
-      "last_seen": "2026-12-26T19:22:21+00:00",
+      "last_seen": "2027-01-02T19:56:43+00:00",
       "name": "Black Denim Work Jacket",
       "sizes": [
         "1",
@@ -1293,7 +1344,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-calfskin-zip-short-jacket-black": {
       "changed_at": "2026-11-09T23:44:57+00:00",
-      "last_seen": "2026-12-26T19:22:21+00:00",
+      "last_seen": "2027-01-02T19:56:43+00:00",
       "name": "Calfskin Zip Short Jacket Black",
       "sizes": []
     },
@@ -1333,7 +1384,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-corduroy-comoli-shirt-black-26": {
       "changed_at": "2026-12-04T22:26:17+00:00",
-      "last_seen": "2026-12-26T19:22:21+00:00",
+      "last_seen": "2027-01-02T19:56:43+00:00",
       "name": "Corduroy Comoli Shirt Black",
       "sizes": []
     },
@@ -1345,7 +1396,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-corduroy-drawstring-pants-black-26": {
       "changed_at": "2026-11-07T19:21:19+00:00",
-      "last_seen": "2026-12-26T19:22:21+00:00",
+      "last_seen": "2027-01-02T19:56:43+00:00",
       "name": "Corduroy Drawstring Pants Black",
       "sizes": []
     },
@@ -1400,7 +1451,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-cotton-fleece-hoodie-black-26": {
       "changed_at": "2026-12-10T05:38:11+00:00",
-      "last_seen": "2026-12-26T19:22:21+00:00",
+      "last_seen": "2027-01-02T19:56:43+00:00",
       "name": "Cotton Fleece Hoodie Black",
       "sizes": [
         "2"
@@ -1434,7 +1485,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-cotton-nylon-zip-parka-black": {
       "changed_at": "2026-11-15T20:18:51+00:00",
-      "last_seen": "2026-12-26T19:22:21+00:00",
+      "last_seen": "2027-01-02T19:56:43+00:00",
       "name": "Cotton Nylon Zip Parka Black",
       "sizes": []
     },
@@ -1494,7 +1545,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-garment-dyed-m65-jacket-brown": {
       "changed_at": "2026-11-05T21:26:20+00:00",
-      "last_seen": "2026-12-26T19:22:21+00:00",
+      "last_seen": "2027-01-02T19:56:43+00:00",
       "name": "Garment-Dyed M65 Jacket Brown",
       "sizes": []
     },
@@ -1623,13 +1674,13 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-ten-c-field-jacket-black": {
       "changed_at": "2026-11-27T23:22:11+00:00",
-      "last_seen": "2026-12-26T19:22:21+00:00",
+      "last_seen": "2027-01-02T19:56:43+00:00",
       "name": "Ten C Field Jacket Black",
       "sizes": []
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-ten-c-reversible-jacket-black": {
       "changed_at": "2026-11-05T21:26:20+00:00",
-      "last_seen": "2026-12-26T19:22:21+00:00",
+      "last_seen": "2027-01-02T19:56:43+00:00",
       "name": "Ten C Reversible Jacket Black",
       "sizes": [
         "48",
@@ -1645,7 +1696,7 @@
     },
     "https://www.shopneighbour.com/en-us/products/comoli-mens-wool-check-zip-shirt": {
       "changed_at": "2026-12-11T07:33:55+00:00",
-      "last_seen": "2026-12-26T19:22:21+00:00",
+      "last_seen": "2027-01-02T19:56:43+00:00",
       "name": "Wool Check Zip Shirt",
       "sizes": [
         "3"
